@@ -9,6 +9,7 @@ use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -43,6 +44,8 @@ class ModulesRelationManager extends RelationManager
                 IconColumn::make('live_session_url')
                     ->label('جلسة مباشرة')
                     ->boolean()
+                    ->falseIcon(Heroicon::Minus)
+                    ->falseColor('gray')
                     ->getStateUsing(fn (Model $record): bool => filled($record->live_session_url)),
             ])
             ->headerActions([

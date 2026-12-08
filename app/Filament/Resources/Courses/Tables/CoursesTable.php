@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
@@ -27,7 +28,9 @@ class CoursesTable
                     ->counts('levels'),
                 IconColumn::make('is_published')
                     ->label('منشورة')
-                    ->boolean(),
+                    ->boolean()
+                    ->falseIcon(Heroicon::Minus)
+                    ->falseColor('gray'),
                 TextColumn::make('updated_at')
                     ->label('آخر تعديل')
                     ->since()

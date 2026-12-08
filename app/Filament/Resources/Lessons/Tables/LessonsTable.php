@@ -9,6 +9,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -42,7 +43,7 @@ class LessonsTable
             ->columns([
                 TextColumn::make('position')->label('#'),
                 TextColumn::make('title')->label('الدرس')->searchable(),
-                IconColumn::make('is_free_preview')->label('تعريفي مجاني')->boolean(),
+                IconColumn::make('is_free_preview')->label('تعريفي مجاني')->boolean()->falseIcon(Heroicon::Minus)->falseColor('gray'),
                 TextColumn::make('video_id')
                     ->label('الفيديو')
                     ->placeholder('لم يُرفع بعد')

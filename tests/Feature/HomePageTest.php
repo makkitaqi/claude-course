@@ -9,10 +9,12 @@ it('shows the published curriculum to visitors without any video', function () {
     $this->get('/')
         ->assertOk()
         ->assertSee('dir="rtl"', false)
-        ->assertSee('منهج الدورة')
+        ->assertSee('العمل مع Claude: من الأساسيات إلى المتقدم')
         ->assertSee('4 مستويات و12 وحدة')
         ->assertSee('التعرف على Claude')
-        ->assertSee('التمرين: أول محادثة وتقييم الجواب')
+        ->assertSeeInOrder(['التمرين:', 'أول محادثة وتقييم الجواب'])
+        ->assertSee('مجاني')
+        ->assertSee('أنشئ حسابك')
         ->assertDontSee('<video', false);
 });
 

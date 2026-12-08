@@ -8,6 +8,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -37,7 +38,7 @@ class LessonsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('position')->label('#'),
                 TextColumn::make('title')->label('الدرس'),
-                IconColumn::make('is_free_preview')->label('تعريفي مجاني')->boolean(),
+                IconColumn::make('is_free_preview')->label('تعريفي مجاني')->boolean()->falseIcon(Heroicon::Minus)->falseColor('gray'),
             ])
             ->headerActions([
                 CreateAction::make(),

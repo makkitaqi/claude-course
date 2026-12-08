@@ -7,6 +7,7 @@ use App\Filament\Resources\Levels\Pages\EditLevel;
 use App\Filament\Resources\Levels\RelationManagers\ModulesRelationManager;
 use App\Filament\Resources\Modules\Pages\EditModule;
 use App\Filament\Resources\Modules\RelationManagers\LessonsRelationManager;
+use App\Filament\Widgets\LatestStudents;
 use App\Filament\Widgets\PlatformStats;
 use App\Models\Course;
 use App\Models\Lesson;
@@ -164,5 +165,27 @@ it('shows platform counts on the admin dashboard', function () {
     Livewire::test(PlatformStats::class)
         ->assertOk()
         ->assertSee('الطلاب المسجّلون')
-        ->assertSee('40');
+        ->assertSee('سجّل منهم 3 هذا الأسبوع')
+        ->assertSee('40 درساً بدون فيديو')
+        ->assertSee('لم يشترك أحد بعد')
+        ->assertSee('لا توجد تسليمات جديدة');
+});
+
+it('lists the latest students but not admins on the admin dashboard', function () {
+    $student = User::factory()->student()->create(['name' => 'نورة القحطاني']);
+
+    Livewire::test(LatestStudents::class)
+        ->assertOk()
+        ->assertCanSeeTableRecords([$student])
+        ->assertCanNotSeeTableRecords([$this->admin])
+        ->assertSee('أحدث الطلاب');
+});
+
+it('renders the admin dashboard with the brand logo and no external avatar service', function () {
+    $this->get('/admin')
+        ->assertOk()
+        ->assertSee('favicon.svg', false)
+        ->assertSee('IBM Plex Sans Arabic', false)
+        ->assertDontSee('ui-avatars.com', false)
+        ->assertDontSee('fonts.bunny.net', false);
 });
