@@ -2,13 +2,17 @@
 
 use App\Filament\Resources\Courses\Pages\CreateCourse;
 use App\Filament\Resources\Courses\Pages\EditCourse;
+use App\Filament\Resources\Lessons\LessonResource;
 use App\Filament\Resources\Levels\Pages\CreateLevel;
 use App\Filament\Resources\Levels\Pages\EditLevel;
 use App\Filament\Resources\Levels\RelationManagers\ModulesRelationManager;
 use App\Filament\Resources\Modules\Pages\EditModule;
 use App\Filament\Resources\Modules\RelationManagers\LessonsRelationManager;
 use App\Filament\Widgets\LatestStudents;
+use App\Filament\Widgets\LessonsByLevelChart;
 use App\Filament\Widgets\PlatformStats;
+use App\Filament\Widgets\RegistrationsChart;
+use App\Filament\Widgets\WelcomeBanner;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\Level;
@@ -164,11 +168,30 @@ it('shows platform counts on the admin dashboard', function () {
 
     Livewire::test(PlatformStats::class)
         ->assertOk()
-        ->assertSee('الطلاب المسجّلون')
-        ->assertSee('سجّل منهم 3 هذا الأسبوع')
-        ->assertSee('40 درساً بدون فيديو')
+        ->assertSee('الطلاب')
+        ->assertSee('منهم 3 هذا الأسبوع')
+        ->assertSee('40 درساً بلا فيديو')
         ->assertSee('لم يشترك أحد بعد')
-        ->assertSee('لا توجد تسليمات جديدة');
+        ->assertSee('لا تسليمات جديدة');
+});
+
+it('greets the admin with what needs attention', function () {
+    $this->seed(CurriculumSeeder::class);
+
+    Livewire::test(WelcomeBanner::class)
+        ->assertOk()
+        ->assertSee('مرحباً')
+        ->assertSee('لا توجد تسليمات بانتظار المراجعة.')
+        ->assertSee('40 درساً تنتظر رفع الفيديو.')
+        ->assertSee(LessonResource::getUrl('create'), false);
+});
+
+it('charts student registrations and lessons per level', function () {
+    $this->seed(CurriculumSeeder::class);
+    User::factory()->student()->count(2)->create();
+
+    Livewire::test(RegistrationsChart::class)->assertOk()->assertSee('تسجيلات الطلاب');
+    Livewire::test(LessonsByLevelChart::class)->assertOk()->assertSee('الدروس حسب المستوى')->assertSee('الأساسيات');
 });
 
 it('lists the latest students but not admins on the admin dashboard', function () {
@@ -185,7 +208,7 @@ it('renders the admin dashboard with the brand logo and no external avatar servi
     $this->get('/admin')
         ->assertOk()
         ->assertSee('favicon.svg', false)
-        ->assertSee('IBM Plex Sans Arabic', false)
+        ->assertSee('Alexandria', false)
         ->assertDontSee('ui-avatars.com', false)
         ->assertDontSee('fonts.bunny.net', false);
 });

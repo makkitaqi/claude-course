@@ -133,3 +133,10 @@ it('hides the two-factor secret when a user is serialized', function () {
     expect($admin->toArray())->not->toHaveKey('app_authentication_secret')
         ->not->toHaveKey('password');
 });
+
+it('scopes students without depending on the current guard', function () {
+    $student = User::factory()->student()->create();
+    User::factory()->admin()->create();
+
+    expect(User::students()->pluck('id')->all())->toBe([$student->id]);
+});

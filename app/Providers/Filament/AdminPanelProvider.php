@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             // حارس مستقل: لا يدخل المدير اللوحة إلا من صفحة دخولها (مع التحقق الثنائي)
             ->authGuard('admin')
             ->login()
@@ -44,13 +45,13 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(fn (): string => asset('favicon.svg'))
             // الخط نفسه المستخدم في الموقع، من ملفات المشروع بدلاً من خدمة خطوط خارجية
             ->font(
-                'IBM Plex Sans Arabic',
+                'Alexandria',
                 url: fn (): string => Vite::asset('resources/css/fonts.css'),
                 provider: LocalFontProvider::class,
             )
             ->colors([
                 'primary' => self::brandPalette(),
-                'gray' => Color::Slate,
+                'gray' => Color::Stone,
             ])
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarCollapsibleOnDesktop()
@@ -80,23 +81,26 @@ class AdminPanelProvider extends PanelProvider
     }
 
     /**
-     * لون المنصة (teal-700 في الموقع) بدرجات Filament. يختار Filament لون الزر من الدرجتين 600 و500،
-     * ولا يكتب عليه بالأبيض إلا إن بلغ التباين 4.5:1، وإلا جعل الزر فاتحاً بنص داكن.
-     * لذا 600 هنا تساوي teal-700 و500 أغمق من teal-600 الأصلية.
+     * لون المنصة البرتقالي بدرجات Filament. يلوّن Filament الأزرار بالدرجة 600 ويغمرها عند التمرير بالدرجة 500،
+     * ولا يكتب عليها بالأبيض إلا إن بلغ التباين 4.5:1 مع الدرجة 50، وإلا جعل الزر فاتحاً بنص داكن.
+     * لذا 500 و600 هنا أغمق قليلاً من برتقالي الموقع (#c4511c).
      *
      * @return array<int, string>
      */
     private static function brandPalette(): array
     {
-        return array_replace(Color::Teal, [
-            400 => Color::Teal[500],
-            // درجة التمرير على الأزرار: أفتح قليلاً من 600 وتبقى بتباين AA مع النص الأبيض
-            500 => 'oklch(0.54 0.102 185.5)',
-            600 => Color::Teal[700],
-            700 => Color::Teal[800],
-            800 => Color::Teal[900],
-            900 => Color::Teal[950],
-            950 => 'oklch(0.22 0.04 192.5)',
+        return array_map(Color::convertToOklch(...), [
+            50 => '#fff6f0',
+            100 => '#ffeadb',
+            200 => '#ffd1b5',
+            300 => '#fdb085',
+            400 => '#f88a52',
+            500 => '#bd4b1b',
+            600 => '#b3441a',
+            700 => '#963916',
+            800 => '#7a3016',
+            900 => '#642915',
+            950 => '#3d140a',
         ]);
     }
 }

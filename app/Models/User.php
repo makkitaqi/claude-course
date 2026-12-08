@@ -13,6 +13,7 @@ use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -52,6 +53,17 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
+    }
+
+    /**
+     * الطلاب فقط (دور student على حارس web). لا يرمي استثناءً إن لم يُنشأ الدور بعد،
+     * ويصلح داخل لوحة الإدارة التي تعمل على حارس admin.
+     */
+    public function scopeStudents(Builder $query): Builder
+    {
+        return $query->whereHas('roles', fn (Builder $roles) => $roles
+            ->where('name', self::ROLE_STUDENT)
+            ->where('guard_name', 'web'));
     }
 
     public function isAdmin(): bool

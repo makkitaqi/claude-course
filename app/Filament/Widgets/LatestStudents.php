@@ -11,7 +11,7 @@ use Filament\Widgets\TableWidget;
 
 class LatestStudents extends TableWidget
 {
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 4;
 
     protected int|string|array $columnSpan = 'full';
 
@@ -20,8 +20,7 @@ class LatestStudents extends TableWidget
         return $table
             ->heading('أحدث الطلاب')
             ->description('آخر من أنشأ حساباً في المنصة.')
-            // الأدوار على حارس web، واللوحة على حارس admin: يجب تمرير الحارس صراحة
-            ->query(fn () => User::role(User::ROLE_STUDENT, 'web')->latest()->latest('id'))
+            ->query(fn () => User::students()->latest()->latest('id'))
             ->columns([
                 TextColumn::make('name')
                     ->label('الاسم')

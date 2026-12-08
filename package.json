@@ -17,6 +17,6 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@fontsource/ibm-plex-sans-arabic": "^5.3.1"
+        "@fontsource/alexandria": "^5.3.1"
     }
 }

@@ -18,7 +18,7 @@ SQLite محلياً وفي الاختبارات، MySQL في الإنتاج.
 
 - الواجهة عربية فقط وRTL. النصوص المعروضة بالعربية، وأسماء الجداول والحقول والكود بالإنجليزية.
 - لوحة الإدارة على حارس مستقل `admin` والتحقق الثنائي فيها إلزامي. لا تجعلها تقبل جلسة حارس `web`.
-- عند استعلام الأدوار داخل اللوحة مرّر الحارس صراحة: `User::role('student', 'web')`.
+- لاستعلام الطلاب استخدم `User::students()` (يحدد الحارس web ولا ينكسر إن لم يوجد الدور). لا تستخدم `User::role('student')` داخل اللوحة لأنها على حارس admin.
 - الجوال سعودي فقط ويُحفظ بصيغة `+9665XXXXXXXX` عبر `App\Support\SaudiPhone::normalize`.
 - جدول `entitlements` وحده يحدد ما يحق للطالب مشاهدته. لا يُخزَّن أي رابط عام للفيديو.
 - المحتوى (courses, levels, modules, lessons, videos, exercises) بحذف ناعم.
@@ -27,13 +27,23 @@ SQLite محلياً وفي الاختبارات، MySQL في الإنتاج.
 
 ## التصميم
 
-- الرموز في `resources/css/app.css`: لون واحد للتفاعل (`brand` = teal-700) ورماديات slate، ومقاسات النص
-  `text-meta` (12) و`text-secondary` (14) و`text-body` (16) ثم `lead` و`subheading` و`heading` و`title` و`display`.
+- الرموز في `resources/css/app.css`: لون تفاعل واحد برتقالي (`brand`، الأزرار 600 = #c4511c والروابط 700)،
+  ورماديات stone، وخلفية `canvas` الكريمية و`canvas-deep` ونص `ink`. ألوان amber وrose وemerald وsky للتمييز فقط
+  (مربعات أيقونات المؤشرات)، لا للأزرار.
+- الخط Alexandria (حزمة `@fontsource/alexandria` في `resources/css/fonts.css`) في الموقع واللوحة. لا تعد إلى IBM Plex.
+- مقاسات النص `text-meta` (12) و`text-secondary` (14) و`text-body` (16) ثم `lead` و`subheading` و`heading` و`title`
+  و`display` و`hero`.
 - ثلاثة أوزان فقط: 400 و500 و600. لا `font-bold` ولا `tracking-tight` على النص العربي.
-- الأسطح بحد 1px (`border-slate-200`) قبل أي ظل، والظل خفيف جداً إن وُجد.
+- الأسطح بحد 1px قبل أي ظل، والظل خفيف جداً إن وُجد.
 - الأزرار عبر `<x-ui.button>` والحقول عبر `<x-form.input>`. الأرقام اللاتينية داخل جملة عربية تُعزل بـ `<bdi dir="ltr">`.
-- لوحة Filament لا تحمل أصناف Tailwind الخاصة بالموقع: استخدم أنماطاً مضمّنة في `resources/views/filament/`.
-- لون اللوحة مُزاح درجة (600 = teal-700) حتى يكتب Filament بالأبيض على الأزرار. لا تستبدله بـ `Color::Teal`.
+- الحركة: انتقالات الواجهة 150–300ms بمنحنى `--ease-out`. الحلقات الزخرفية (drift وfloat وmarquee وshine وping)
+  في الصفحات التسويقية فقط، وكل عنصر يحملها عليه `data-motion="decorative"`. الظهور عند التمرير عبر `data-reveal`،
+  والعدّادات عبر `data-count`، وأشرطة التقدم عبر `.progress-fill` مع `--p`. كل حركة جديدة تحتاج مساراً تحت
+  `prefers-reduced-motion: reduce` (الكتلة في آخر app.css وفي `initChatDemo`).
+- لوحة Filament لها سمة في `resources/css/filament/admin/theme.css` ولا تحمل أصناف الموقع: استخدم أنماطاً مضمّنة
+  في `resources/views/filament/`.
+- لوحة اللون في `AdminPanelProvider::brandPalette()` تجعل 600 = #b3441a و500 = #bd4b1b عمداً: Filament يكتب بالأبيض
+  على الزر فقط إن بلغ تباين الدرجتين 4.5:1 مع درجة 50. لا تستبدلها بـ `Color::Orange`.
 - لا خدمات خارجية للخطوط أو الصور الرمزية.
 
 ## أوامر

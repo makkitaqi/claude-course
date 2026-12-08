@@ -20,7 +20,7 @@ class InitialsAvatarProvider implements AvatarProvider
 
         $svg = <<<SVG
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-                <rect width="64" height="64" fill="#0f766e"/>
+                <rect width="64" height="64" fill="#c4511c"/>
                 <text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="500">{$initial}</text>
             </svg>
             SVG;

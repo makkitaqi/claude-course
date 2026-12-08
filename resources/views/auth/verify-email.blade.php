@@ -3,13 +3,13 @@
         <x-alert class="mb-5">أرسلنا رابط تفعيل جديداً إلى بريدك.</x-alert>
     @endif
 
-    <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand-700 ring-1 ring-slate-200">
+    <div class="flex items-start gap-4 rounded-xl border border-stone-200 bg-stone-50 p-4">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand-700 ring-1 ring-stone-200">
             <x-heroicon-o-envelope class="size-5" aria-hidden="true" />
         </span>
-        <p class="text-secondary text-slate-700">
+        <p class="text-secondary text-stone-700">
             أرسلنا رابط التفعيل إلى
-            <span dir="ltr" class="font-medium text-slate-900">{{ auth()->user()->email }}</span>.
+            <span dir="ltr" class="font-medium text-stone-900">{{ auth()->user()->email }}</span>.
             افتحه لتفعيل حسابك. إن لم تجده فتحقق من مجلد الرسائل غير المرغوبة.
         </p>
     </div>

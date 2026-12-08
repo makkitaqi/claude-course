@@ -10,7 +10,7 @@
 
         <x-ui.button class="w-full">أنشئ الحساب</x-ui.button>
 
-        <p class="text-meta text-slate-500">
+        <p class="text-meta text-stone-500">
             الدروس لاستخدامك الشخصي فقط. مشاركة الحساب أو المحتوى تعرّض الحساب للإيقاف.
         </p>
     </form>

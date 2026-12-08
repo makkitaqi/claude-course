@@ -1,0 +1,116 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/*
+ | مظهر لوحة الإدارة: نفس هوية الموقع (برتقالي دافئ على خلفية كريمية، خط Alexandria).
+ | الوضع الداكن يبقى على ألوان Filament الافتراضية.
+ */
+@theme {
+    --color-ink: #1c1410;
+    --color-canvas: #faf7f2;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --animate-enter: enter 600ms var(--ease-out) both;
+    --animate-drift: drift 18s ease-in-out infinite alternate;
+
+    @keyframes enter {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+    }
+
+    @keyframes drift {
+        to {
+            transform: translate3d(40px, -30px, 0) scale(1.1);
+        }
+    }
+}
+
+/* الخلفية الكريمية والشريط العلوي */
+.fi-body:not(.dark *) {
+    background-color: var(--color-canvas);
+}
+
+.fi-topbar:not(.dark *) {
+    @apply bg-white/90 shadow-none ring-gray-950/[0.07] backdrop-blur-md;
+}
+
+/* القائمة الجانبية: العنصر النشط بخلفية برتقالية فاتحة وشريط جانبي */
+.fi-sidebar-item-btn {
+    @apply transition-[background-color,color] duration-200;
+
+    &:hover > .fi-icon {
+        @apply text-primary-500;
+    }
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    @apply bg-primary-50 dark:bg-primary-400/10;
+
+    &::before {
+        content: '';
+        @apply absolute inset-y-2 -start-2 w-1 rounded-full bg-primary-500;
+    }
+}
+
+/* بطاقات المؤشرات: أيقونة ملوّنة في مربع، وارتفاع خفيف عند التمرير */
+.fi-wi-stats-overview-stat {
+    @apply overflow-hidden rounded-2xl shadow-none ring-gray-950/[0.07] transition-[transform,box-shadow] duration-300 ease-(--ease-out);
+
+    &:hover {
+        @apply -translate-y-0.5 shadow-[0_20px_40px_-28px_rgb(61_20_10/0.45)];
+    }
+
+    & .fi-wi-stats-overview-stat-label-ctn {
+        @apply justify-between;
+
+        & > .fi-icon {
+            @apply order-last size-10 rounded-xl p-2.5;
+        }
+    }
+
+    & .fi-wi-stats-overview-stat-value {
+        @apply text-4xl tracking-normal;
+    }
+}
+
+.stat-tone-brand .fi-wi-stats-overview-stat-label-ctn > .fi-icon {
+    @apply bg-primary-50 text-primary-600 dark:bg-primary-400/10 dark:text-primary-400;
+}
+
+.stat-tone-amber .fi-wi-stats-overview-stat-label-ctn > .fi-icon {
+    @apply bg-amber-50 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400;
+}
+
+.stat-tone-emerald .fi-wi-stats-overview-stat-label-ctn > .fi-icon {
+    @apply bg-emerald-50 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400;
+}
+
+.stat-tone-rose .fi-wi-stats-overview-stat-label-ctn > .fi-icon {
+    @apply bg-rose-50 text-rose-600 dark:bg-rose-400/10 dark:text-rose-400;
+}
+
+/* البطاقات والجداول بحواف أنعم */
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn {
+    @apply rounded-2xl ring-gray-950/[0.07];
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-wi-stats-overview-stat,
+    .fi-sidebar-item-btn {
+        @apply transition-none;
+    }
+
+    .fi-wi-stats-overview-stat:hover {
+        @apply translate-y-0;
+    }
+
+    [data-motion='decorative'],
+    .animate-enter {
+        animation: none !important;
+    }
+}
