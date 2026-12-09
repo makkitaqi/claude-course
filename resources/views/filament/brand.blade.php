@@ -1,6 +1,5 @@
-{{-- شعار اللوحة بأنماط مضمّنة. في الوضع الداكن تصبح الكلمة بيضاء --}}
+{{-- شعار اللوحة بأنماط مضمّنة. في الوضع الداكن يصبح الاسم أبيض --}}
 <x-brand-logo
-    variant="horizontal"
     :label="config('app.name')"
-    style="height: 2.25rem; width: auto; color: {{ ($inverse ?? false) ? '#ffffff' : '#25160e' }};"
+    style="height: 2.5rem; width: auto; color: {{ ($inverse ?? false) ? '#ffffff' : '#25160e' }};"
 />

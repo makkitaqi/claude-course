@@ -10,14 +10,18 @@ it('names the platform ذكاء and shows its logo', function () {
         ->assertOk()
         ->assertSee('<title>ذكاء</title>', false)
         ->assertSee('ذكاء، الصفحة الرئيسية')
-        ->assertSee('viewBox="287 331 967 287"', false)
-        ->assertSee('viewBox="287 331 967 405"', false);
+        ->assertSee('viewBox="0 0 1286.11 400.2"', false)
+        ->assertSee('group-hover:rotate-[120deg]', false);
 });
 
-it('serves the network mark as the favicon', function () {
+it('serves the neural mark on an orange tile as the browser and phone icon', function () {
     expect(file_get_contents(public_path('favicon.svg')))
-        ->toContain('viewBox="287 430.5 194 194"')
-        ->toContain('#c2591c');
+        ->toContain('viewBox="0 0 100 100"')
+        ->toContain('fill="#c2591c"');
+
+    expect(file_exists(public_path('apple-touch-icon.png')))->toBeTrue();
+
+    $this->get('/')->assertSee('apple-touch-icon.png', false);
 });
 
 it('puts the logo at the top of every email', function () {

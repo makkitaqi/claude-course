@@ -46,7 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn (): string => config('app.name'))
             ->brandLogo(fn () => view('filament.brand'))
             ->darkModeBrandLogo(fn () => view('filament.brand', ['inverse' => true]))
-            ->brandLogoHeight('2.25rem')
+            ->brandLogoHeight('2.5rem')
             ->favicon(fn (): string => asset('favicon.svg'))
             // الخط نفسه المستخدم في الموقع، من ملفات المشروع بدلاً من خدمة خطوط خارجية
             ->font(

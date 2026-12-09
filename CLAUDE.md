@@ -50,9 +50,9 @@ SQLite محلياً وفي الاختبارات، MySQL في الإنتاج.
   وألوان Tailwind العامة أو قيماً صريحة.
 - لوحة اللون في `AdminPanelProvider::brandPalette()` تجعل 600 = #b3441a و500 = #bd4b1b عمداً: Filament يكتب بالأبيض
   على الزر فقط إن بلغ تباين الدرجتين 4.5:1 مع درجة 50. لا تستبدلها بـ `Color::Orange`.
-- الشعار عبر `<x-brand-logo variant="mark|horizontal|lockup|wordmark">` (مسارات متجهة من `resources/brand/zakaa-logo.webp`)،
-  والرابط عبر `<x-logo>`. الأجزاء الداكنة `currentColor` والبرتقالي ثابت (#c2591c و#d55d1a). لا تكتب اسم المنصة نصاً بجانب الشعار
-  ولا تعِد رسمه بخط آخر.
+- الشعار عبر `<x-brand-logo variant="lockup|mark|wordmark|tile">` والرابط عبر `<x-logo>`. العلامة: ثلاث خلايا عصبية على
+  غشاء منحنٍ ونواة معيّنة، والاسم «ذكاء» (من `resources/brand/zakaa-logo-original.webp`) وتحته ZAKAA بعرضه. الاسم `currentColor`
+  والبرتقالي ثابت (#c2591c و#d55d1a). لا تكتب اسم المنصة نصاً بجانب الشعار ولا تعِد رسمه بخط آخر. ملفات الهوية في `resources/brand/`.
 - لا خدمات خارجية للخطوط أو الصور الرمزية.
 
 ## أوامر

@@ -97,7 +97,7 @@
 
         <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-4 pb-10 pt-16 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr]">
             <div class="col-span-2 max-w-sm md:col-span-1">
-                <x-logo inverse latin />
+                <x-logo inverse size="lg" />
                 <p class="mt-5 text-secondary text-stone-400">دورة عملية عن بعد تعلّم الموظفين العمل مع Claude، من كتابة أول طلب إلى أتمتة المهام وبناء الوكلاء.</p>
                 @guest
                     <x-ui.button :href="route('register')" variant="inverse" size="sm" class="mt-6">
