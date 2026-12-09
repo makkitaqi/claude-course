@@ -35,7 +35,8 @@ sudo mv composer.phar /usr/local/bin/composer
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# الجدار الناري: SSH وHTTP وHTTPS فقط
+# الجدار الناري: SSH وHTTP وHTTPS فقط.
+# إن كان SSH على منفذ غير 22 فاسمح به أولاً (sudo ufw allow رقم-المنفذ/tcp) وإلا انقطع اتصالك بالخادم
 sudo ufw allow OpenSSH
 sudo ufw allow 'Nginx Full'
 sudo ufw enable
@@ -63,8 +64,7 @@ EXIT;
 حساب `dhakaa` يملك ملفات المنصة ويُجري التحديثات، بلا كلمة مرور ولا صلاحية `sudo`:
 
 ```sh
-sudo adduser --disabled-password --gecos "" dhakaa
-sudo usermod -aG www-data dhakaa
+sudo useradd -m -s /bin/bash -G www-data dhakaa
 sudo mkdir -p /var/www/dhakaa
 sudo chown dhakaa:www-data /var/www/dhakaa
 ```
@@ -84,17 +84,21 @@ cp deploy/env.production.example .env
 nano .env
 ```
 
-املأ كل القيم المعلّمة بـ «…»، وغيّر `example.com` إلى نطاقك في `APP_URL` و`CLOUDFLARE_STREAM_ALLOWED_ORIGINS` و`MAIL_FROM_ADDRESS`، واملأ حساب المدير الأول (`ADMIN_*`). ثم:
+- غيّر `example.com` إلى نطاقك في `APP_URL` و`CLOUDFLARE_STREAM_ALLOWED_ORIGINS` و`MAIL_FROM_ADDRESS`.
+- `DB_PASSWORD`: كلمة مرور قاعدة البيانات من الخطوة 2.
+- حساب المدير الأول (`ADMIN_*`): بريدك، واسمك، وجوالك بصيغة `05XXXXXXXX`، وكلمة مرور قوية.
+- **البريد:** إن لم يتوفر حساب SMTP بعد فاجعل `MAIL_MAILER=log` مؤقتاً، فتُكتب الرسائل في السجل بدل أن يفشل التسجيل.
+- **ماي فاتورة وCloudflare:** إن لم تتوفر مفاتيحها بعد فاتركها فارغة. رفع الفيديو يظهر غير مفعّل حتى تضيفها،
+  والدورة لا تُعرض للبيع ما دام سعرها صفراً، فأضف مفتاح ماي فاتورة قبل أن تحدّد السعر.
 
-```sh
-php artisan key:generate
-```
+ضع أي قيمة فيها مسافة أو رمز `#` بين علامتي تنصيص، مثل `DB_PASSWORD="..."`.
 
 ## 5. التثبيت الأول (بحساب dhakaa)
 
 ```sh
 umask 002   # الملفات الجديدة قابلة للكتابة لمجموعة www-data
 composer install --no-dev --optimize-autoloader --no-interaction
+php artisan key:generate
 npm ci && npm run build
 php artisan migrate --force --seed   # الجداول، والأدوار، والمدير الأول، ومنهج الدورة
 php artisan storage:link
@@ -134,6 +138,8 @@ sudo systemctl restart php8.3-fpm
 افتح `http://نطاقك.com` وتأكد أن الصفحة الرئيسية تظهر.
 
 ## 8. HTTPS
+
+يحتاج أن يكون سجل `A` للنطاق يشير إلى الخادم فعلاً (تحقق بـ `ping نطاقك.com`).
 
 ```sh
 sudo apt install -y certbot python3-certbot-nginx
