@@ -81,6 +81,7 @@ cd /var/www/dhakaa
 
 ```sh
 cp deploy/env.production.example .env
+chmod 640 .env   # أسرار المنصة: لا يقرؤها إلا حسابها وPHP
 nano .env
 ```
 
