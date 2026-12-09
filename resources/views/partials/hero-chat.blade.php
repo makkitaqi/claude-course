@@ -119,7 +119,7 @@
             <x-heroicon-o-academic-cap class="size-6" />
         </span>
         <div>
-            <p class="text-secondary font-medium text-ink">شهادة المستوى الأول</p>
+            <p class="text-secondary font-medium text-ink">شهادة إتمام الدورة</p>
             <p class="text-meta text-stone-500">برقم تسلسلي قابل للتحقق</p>
         </div>
     </div>

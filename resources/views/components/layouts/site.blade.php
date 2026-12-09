@@ -125,6 +125,7 @@
                         <li><a href="{{ route('register') }}" class="inline-block text-stone-400 transition-[color,transform] duration-200 hover:-translate-x-1 hover:text-brand-300">إنشاء حساب</a></li>
                         <li><a href="{{ route('password.request') }}" class="inline-block text-stone-400 transition-[color,transform] duration-200 hover:-translate-x-1 hover:text-brand-300">استعادة كلمة المرور</a></li>
                     @endauth
+                    <li><a href="{{ route('certificates.lookup') }}" class="inline-block text-stone-400 transition-[color,transform] duration-200 hover:-translate-x-1 hover:text-brand-300">التحقق من شهادة</a></li>
                 </ul>
             </nav>
         </div>

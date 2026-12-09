@@ -82,7 +82,7 @@
                     <div data-motion="decorative" class="absolute -bottom-16 -left-10 flex animate-float items-center gap-3 rounded-2xl border border-white/10 bg-stone-900 py-3 pe-5 ps-3 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)]">
                         <span class="flex size-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400"><x-heroicon-o-academic-cap class="size-5" /></span>
                         <div>
-                            <p class="text-secondary font-medium text-white">شهادة لكل مستوى</p>
+                            <p class="text-secondary font-medium text-white">شهادة إتمام الدورة</p>
                             <p class="text-meta text-stone-400">برقم تسلسلي قابل للتحقق</p>
                         </div>
                     </div>

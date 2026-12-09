@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Support\InitialsAvatarProvider;
+use App\Http\Controllers\Admin\AdminFileController;
 use App\Http\Controllers\Admin\StreamUploadController;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\FontProviders\LocalFontProvider;
@@ -63,7 +64,11 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 'المحتوى',
                 'الطلاب والمبيعات',
+                'المتابعة',
             ])
+            // تنبيهات المدير (مثل وصول تسليم جديد للمراجعة)
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('60s')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
@@ -87,6 +92,8 @@ class AdminPanelProvider extends PanelProvider
             // بداية رفع الفيديو إلى Cloudflare Stream (يكمل المتصفح الرفع مباشرة)
             ->authenticatedRoutes(function (): void {
                 Route::post('stream-uploads', StreamUploadController::class)->name('stream-uploads');
+                Route::get('submissions/{submission}/file', [AdminFileController::class, 'submission'])->name('submissions.file');
+                Route::get('certificates/{certificate}/pdf', [AdminFileController::class, 'certificate'])->name('certificates.pdf');
             })
             // عميل رفع الفيديو المستخدم في حقل «الفيديو» بنموذج الدرس
             ->renderHook(

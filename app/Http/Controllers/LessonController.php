@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\VideoStatus;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Services\Certificates;
 use App\Services\CloudflareStream;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -43,7 +44,7 @@ class LessonController extends Controller
         $entitledLevelIds = $user?->entitledLevelIds() ?? collect();
 
         if (! $lesson->is_free_preview && ! $entitledLevelIds->contains($level->id)) {
-            return response()->view('lessons.locked', compact('lesson', 'level'), 403);
+            return response()->view('lessons.locked', ['title' => $lesson->title], 403);
         }
 
         $stream->refreshIfProcessing($lesson->video);
@@ -74,15 +75,22 @@ class LessonController extends Controller
             'positionInModule' => $moduleLessons->search(fn (Lesson $item) => $item->id === $lesson->id) + 1,
             'moduleLessonCount' => $moduleLessons->count(),
             'nextLesson' => $this->nextAccessible($courseLessons, $lesson, $user, $entitledLevelIds),
-            'sidebarModules' => $level->modules()->with('lessons:id,module_id,title,position,is_free_preview,duration_seconds')->get(),
+            'sidebarModules' => $level->modules()->with(['lessons:id,module_id,title,position,is_free_preview,duration_seconds', 'exercises:id,module_id,title'])->get(),
+            // حالة آخر تسليم لكل تمرين، لعرضها في قائمة الدروس
+            'exerciseStatus' => $user
+                ? $user->submissions()->latest()->latest('id')->get(['exercise_id', 'status'])->unique('exercise_id')->pluck('status', 'exercise_id')
+                : collect(),
+            // تمرين الوحدة يظهر بعد آخر دروسها
+            'moduleExercise' => $moduleLessons->last()?->id === $lesson->id ? $lesson->module->exercises()->first() : null,
             'canWatch' => fn (Lesson $item): bool => $item->is_free_preview || $entitledLevelIds->contains($level->id),
+            'levelEntitled' => $entitledLevelIds->contains($level->id),
         ]);
     }
 
     /**
      * يحفظ موضع المشاهدة أثناء التشغيل، ويكمل الدرس عند بلوغ 90٪ من مدته.
      */
-    public function progress(Request $request, Lesson $lesson): JsonResponse
+    public function progress(Request $request, Lesson $lesson, Certificates $certificates): JsonResponse
     {
         Gate::authorize('view', $lesson);
 
@@ -100,7 +108,12 @@ class LessonController extends Controller
             $progress->completed_at = now();
         }
 
+        $justCompleted = $progress->isDirty('completed_at') && $progress->completed_at !== null;
         $progress->save();
+
+        if ($justCompleted) {
+            $certificates->issueIfEligible($request->user(), $lesson->module->level->course);
+        }
 
         return response()->json(['completed' => $progress->completed_at !== null]);
     }
@@ -108,7 +121,7 @@ class LessonController extends Controller
     /**
      * زر «أكملت الدرس»: يسجّل الإكمال وينقل الطالب إلى الدرس التالي المتاح له.
      */
-    public function complete(Request $request, Lesson $lesson): RedirectResponse
+    public function complete(Request $request, Lesson $lesson, Certificates $certificates): RedirectResponse
     {
         Gate::authorize('view', $lesson);
 
@@ -118,6 +131,7 @@ class LessonController extends Controller
         $progress->save();
 
         $lesson->load('module.level.course');
+        $certificates->issueIfEligible($user, $lesson->module->level->course);
         $next = $this->nextAccessible($this->courseLessons($lesson), $lesson, $user, $user->entitledLevelIds());
 
         return $next

@@ -39,7 +39,7 @@
                             ['heroicon-o-square-3-stack-3d', Arabic::levels($stats['levels']).' و'.Arabic::lessons($stats['lessons']).'، تفتح كلها فور الدفع'],
                             ['heroicon-o-pencil-square', 'تمرين في كل وحدة يراجعه فريق الدورة بملاحظاته'],
                             ['heroicon-o-video-camera', 'جلسات مباشرة للأسئلة والتطبيق'],
-                            ['heroicon-o-academic-cap', 'شهادة إتمام لكل مستوى برقم تسلسلي'],
+                            ['heroicon-o-academic-cap', 'شهادة إتمام للدورة برقم تسلسلي'],
                             ['heroicon-o-device-phone-mobile', 'تشاهد من الحاسب أو الجوال وتكمل من حيث توقفت'],
                         ] as [$icon, $text])
                             <li class="flex items-start gap-3">

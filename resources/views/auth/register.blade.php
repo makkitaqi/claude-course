@@ -2,7 +2,7 @@
     <form method="POST" action="{{ route('register') }}" class="space-y-5" novalidate>
         @csrf
 
-        <x-form.input name="name" label="الاسم الكامل" autocomplete="name" required autofocus hint="يظهر هذا الاسم على شهاداتك." />
+        <x-form.input name="name" label="الاسم الكامل" autocomplete="name" required autofocus hint="يظهر هذا الاسم على شهادتك." />
         <x-form.input name="email" label="البريد الإلكتروني" type="email" autocomplete="email" required ltr />
         <x-form.input name="phone" label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" required ltr placeholder="05XXXXXXXX" hint="رقم جوال سعودي يبدأ بـ 05." />
         <x-form.input name="password" label="كلمة المرور" type="password" autocomplete="new-password" required ltr hint="8 أحرف على الأقل، فيها حروف وأرقام." />

@@ -77,7 +77,7 @@
                 ['label' => 'الدروس المكتملة', 'value' => $stats['lessons'], 'icon' => 'heroicon-o-play-circle', 'tile' => 'bg-brand-50 text-brand-600', 'bar' => 'from-brand-400 to-brand-600'],
                 ['label' => 'التمارين المقبولة', 'value' => $stats['exercises'], 'icon' => 'heroicon-o-pencil-square', 'tile' => 'bg-amber-50 text-amber-600', 'bar' => 'from-amber-300 to-amber-500'],
                 ['label' => 'المستويات المتاحة', 'value' => $stats['levels'], 'icon' => 'heroicon-o-lock-open', 'tile' => 'bg-sky-50 text-sky-600', 'bar' => 'from-sky-300 to-sky-500'],
-                ['label' => 'الشهادات', 'value' => $stats['certificates'], 'icon' => 'heroicon-o-academic-cap', 'tile' => 'bg-emerald-50 text-emerald-600', 'bar' => 'from-emerald-300 to-emerald-500'],
+                ['label' => 'شهادة الدورة', 'value' => $stats['certificate'], 'icon' => 'heroicon-o-academic-cap', 'tile' => 'bg-emerald-50 text-emerald-600', 'bar' => 'from-emerald-300 to-emerald-500'],
             ] as $stat)
                 @php($ratio = $stat['value'][1] > 0 ? $stat['value'][0] / $stat['value'][1] : 0)
                 <div data-reveal style="--reveal-delay: {{ 100 + $loop->index * 70 }}ms" class="flex flex-col rounded-3xl border border-stone-900/10 bg-white p-5 transition-[transform,box-shadow] duration-300 ease-(--ease-out) hover:-translate-y-1 hover:shadow-[0_20px_40px_-28px_rgb(61_20_10/0.4)]">
@@ -176,6 +176,33 @@
             </section>
 
             <div class="space-y-6">
+                {{-- ===== شهادة الدورة ===== --}}
+                @if ($certificate)
+                    <section data-reveal style="--reveal-delay: 240ms" class="relative overflow-hidden rounded-3xl bg-ink p-6 text-white" aria-labelledby="certificate-title">
+                        <div data-motion="decorative" class="pointer-events-none absolute -left-16 -top-20 size-56 rounded-full bg-brand-600/40 blur-3xl animate-drift" aria-hidden="true"></div>
+                        <span class="relative flex size-10 items-center justify-center rounded-xl bg-white/10 text-brand-300"><x-heroicon-o-academic-cap class="size-5" aria-hidden="true" /></span>
+                        <h2 id="certificate-title" class="relative mt-4 text-body font-semibold">شهادتك جاهزة</h2>
+                        <p class="relative mt-1.5 text-secondary text-stone-300">أتممت الدورة كاملة. رقمها التسلسلي <bdi dir="ltr" class="whitespace-nowrap text-white">{{ $certificate->serial }}</bdi>.</p>
+                        <div class="relative mt-4 flex flex-wrap gap-2">
+                            <x-ui.button :href="route('certificate.download')" variant="inverse" size="sm">
+                                <x-heroicon-m-arrow-down-tray class="size-4" aria-hidden="true" />
+                                حمّل الشهادة
+                            </x-ui.button>
+                            <x-ui.button :href="$certificate->verifyUrl()" variant="outline-inverse" size="sm">صفحة التحقق</x-ui.button>
+                        </div>
+                    </section>
+                @elseif ($subscribed && $progress)
+                    <section data-reveal style="--reveal-delay: 240ms" class="rounded-3xl border border-stone-900/10 bg-white p-6" aria-labelledby="certificate-title">
+                        <span class="flex size-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><x-heroicon-o-academic-cap class="size-5" aria-hidden="true" /></span>
+                        <h2 id="certificate-title" class="mt-4 text-body font-semibold text-ink">شهادة إتمام الدورة</h2>
+                        <p class="mt-1.5 text-secondary text-stone-700">تصدر تلقائياً عند إكمال كل الدروس وقبول كل التمارين.</p>
+                        <dl class="mt-4 space-y-2 text-secondary">
+                            <div class="flex items-center justify-between"><dt class="text-stone-600">الدروس</dt><dd class="text-ink tabular-nums">{{ $progress['lessons_done'] }} من {{ $progress['lessons_total'] }}</dd></div>
+                            <div class="flex items-center justify-between"><dt class="text-stone-600">التمارين المقبولة</dt><dd class="text-ink tabular-nums">{{ $progress['exercises_approved'] }} من {{ $progress['exercises_total'] }}</dd></div>
+                        </dl>
+                    </section>
+                @endif
+
                 {{-- ===== الاشتراك ===== --}}
                 <section data-reveal style="--reveal-delay: 280ms" class="relative overflow-hidden rounded-3xl border border-brand-200 bg-linear-to-br from-brand-50 to-white p-6" aria-labelledby="subscription-title">
                     <span class="flex size-10 items-center justify-center rounded-xl bg-white text-brand-600 ring-1 ring-brand-200">

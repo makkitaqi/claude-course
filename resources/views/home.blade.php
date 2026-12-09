@@ -55,7 +55,7 @@
 
                     <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-secondary text-stone-700 animate-enter [animation-delay:320ms]">
                         <li class="flex items-center gap-2"><x-heroicon-s-check-circle class="size-5 shrink-0 text-brand-500" aria-hidden="true" />درس تعريفي مجاني</li>
-                        <li class="flex items-center gap-2"><x-heroicon-s-check-circle class="size-5 shrink-0 text-brand-500" aria-hidden="true" />شهادة لكل مستوى</li>
+                        <li class="flex items-center gap-2"><x-heroicon-s-check-circle class="size-5 shrink-0 text-brand-500" aria-hidden="true" />شهادة إتمام للدورة</li>
                         <li class="flex items-center gap-2"><x-heroicon-s-check-circle class="size-5 shrink-0 text-brand-500" aria-hidden="true" />من الحاسب أو الجوال</li>
                     </ul>
                 </div>
@@ -104,7 +104,7 @@
                     ['icon' => 'heroicon-o-play-circle', 'title' => 'دروس فيديو قصيرة', 'text' => 'كل درس بين 8 و15 دقيقة، تشاهده داخل المنصة وتكمل من حيث توقفت.', 'tone' => 'from-brand-400 to-brand-600'],
                     ['icon' => 'heroicon-o-pencil-square', 'title' => 'تمرين من واقع عملك', 'text' => 'في نهاية كل وحدة تمرين تسلّمه نصاً أو ملفاً، ويرد عليك فريق الدورة بملاحظاته.', 'tone' => 'from-amber-400 to-amber-600'],
                     ['icon' => 'heroicon-o-chart-bar', 'title' => 'أربعة مستويات متدرجة', 'text' => 'من الأساسيات إلى الأتمتة والوكلاء، واشتراكك يفتحها كلها من أول يوم.', 'tone' => 'from-rose-400 to-rose-600'],
-                    ['icon' => 'heroicon-o-academic-cap', 'title' => 'شهادة لكل مستوى', 'text' => 'تصدر تلقائياً عند إتمام المستوى، برقم تسلسلي يتحقق منه أي شخص.', 'tone' => 'from-emerald-400 to-emerald-600'],
+                    ['icon' => 'heroicon-o-academic-cap', 'title' => 'شهادة إتمام', 'text' => 'تصدر تلقائياً عند إتمام الدورة، برقم تسلسلي يتحقق منه أي شخص.', 'tone' => 'from-emerald-400 to-emerald-600'],
                 ] as $feature)
                     <div data-reveal style="--reveal-delay: {{ $loop->index * 90 }}ms"
                          class="group relative overflow-hidden rounded-3xl border border-stone-900/10 bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 ease-(--ease-out) hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_24px_50px_-30px_rgb(61_20_10/0.4)]">
@@ -143,7 +143,7 @@
                         ['title' => 'أنشئ حسابك', 'text' => 'بالبريد ورقم الجوال، وفعّل بريدك في دقيقة.'],
                         ['title' => 'شاهد الدرس التعريفي', 'text' => 'الدرس الأول مجاني، لتعرف أسلوب الدورة قبل الاشتراك.'],
                         ['title' => 'اشترك في الدورة', 'text' => 'اشتراك واحد يفتح المستويات الأربعة بدروسها وتمارينها فوراً.'],
-                        ['title' => 'طبّق واحصل على الشهادة', 'text' => 'سلّم تمارينك، وأكمل المستوى، وتصدر شهادتك تلقائياً.'],
+                        ['title' => 'طبّق واحصل على الشهادة', 'text' => 'سلّم تمارينك، وأكمل الدروس، وتصدر شهادتك تلقائياً.'],
                     ] as $step)
                         <li data-reveal style="--reveal-delay: {{ 150 + $loop->index * 120 }}ms" class="relative flex gap-5 md:flex-col md:items-center md:text-center">
                             <span class="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-brand-400/40 bg-[#2a1b14] text-body font-semibold text-brand-300">
@@ -288,7 +288,7 @@
                             \App\Support\Arabic::levels($stats['levels']).' و'.\App\Support\Arabic::modules($stats['modules']).' و'.\App\Support\Arabic::lessons($stats['lessons']),
                             'تمرين في كل وحدة يراجعه فريق الدورة بملاحظاته',
                             'جلسات مباشرة للأسئلة والتطبيق',
-                            'شهادة إتمام لكل مستوى برقم تسلسلي',
+                            'شهادة إتمام للدورة برقم تسلسلي',
                             'تشاهد من الحاسب أو الجوال وتكمل من حيث توقفت',
                         ] as $feature)
                             <li class="flex items-start gap-2.5"><x-heroicon-s-check-circle class="mt-0.5 size-5 shrink-0 text-brand-500" aria-hidden="true" />{{ $feature }}</li>
@@ -325,7 +325,7 @@
                         ['q' => 'هل أحتاج خلفية تقنية؟', 'a' => 'لا. الدورة مصممة لموظفين بلا خلفية في الذكاء الاصطناعي، وتبدأ من أول محادثة مع Claude.'],
                         ['q' => 'كيف أشاهد الدروس؟', 'a' => 'الدروس فيديو مسجّل تشاهده داخل المنصة من الحاسب أو الجوال، ويحفظ موضع توقفك. بعض الوحدات قد ترافقها جلسة مباشرة اختيارية.'],
                         ['q' => 'ماذا يشمل الاشتراك؟', 'a' => 'اشتراك واحد في الدورة كاملة يفتح المستويات الأربعة فوراً بدروسها وتمارينها وجلساتها المباشرة. السعر شامل ضريبة القيمة المضافة.'],
-                        ['q' => 'هل أحصل على شهادة؟', 'a' => 'نعم، شهادة PDF لكل مستوى تصدر تلقائياً بعد إتمامه، ولها رقم تسلسلي يتحقق منه أي شخص.'],
+                        ['q' => 'هل أحصل على شهادة؟', 'a' => 'نعم، شهادة PDF للدورة كاملة تصدر تلقائياً عند إكمال كل الدروس وقبول تمارينك، ولها رقم تسلسلي يتحقق منه أي شخص.'],
                         ['q' => 'هل يمكن مشاركة الحساب أو تحميل الفيديو؟', 'a' => 'لا. الحساب شخصي، والدروس تُشاهد داخل المنصة فقط بمشغّل لا يتيح التنزيل.'],
                     ] as $item)
                         <details data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms" class="group rounded-2xl border border-stone-900/10 bg-white transition-[border-color,box-shadow] duration-300 open:border-brand-200 open:shadow-[0_18px_40px_-30px_rgb(61_20_10/0.45)]">

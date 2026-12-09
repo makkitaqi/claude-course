@@ -100,6 +100,27 @@
                     @endif
                 </div>
 
+                {{-- ===== تمرين الوحدة بعد آخر دروسها ===== --}}
+                @if ($moduleExercise && $levelEntitled)
+                    @php $moduleExerciseStatus = $exerciseStatus[$moduleExercise->id] ?? null; @endphp
+                    <section class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-amber-200 bg-linear-to-l from-amber-50 to-white p-6" aria-labelledby="module-exercise">
+                        <div class="flex items-start gap-4">
+                            <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700"><x-heroicon-o-pencil-square class="size-6" aria-hidden="true" /></span>
+                            <div>
+                                <p class="text-meta font-medium text-amber-800">أنهيت دروس الوحدة؟ حان وقت التطبيق</p>
+                                <h2 id="module-exercise" class="mt-0.5 text-body font-semibold text-ink">{{ $moduleExercise->title }}</h2>
+                                @if ($moduleExerciseStatus)
+                                    <p class="mt-0.5 text-secondary text-stone-600">{{ $moduleExerciseStatus->getLabel() }}</p>
+                                @endif
+                            </div>
+                        </div>
+                        <x-ui.button :href="route('exercises.show', $moduleExercise)" variant="secondary">
+                            {{ $moduleExerciseStatus ? 'اعرض التمرين' : 'ابدأ التمرين' }}
+                            <x-heroicon-m-arrow-left class="size-4 transition-transform duration-200 group-hover/btn:-translate-x-0.5" aria-hidden="true" />
+                        </x-ui.button>
+                    </section>
+                @endif
+
                 {{-- ===== دعوة الزائر بعد الدرس التعريفي ===== --}}
                 @guest
                     <section class="relative isolate mt-8 overflow-hidden rounded-3xl bg-linear-to-br from-brand-500 via-brand-600 to-brand-800 p-6 text-white sm:p-8">
@@ -213,6 +234,42 @@
                                                     <span class="sr-only">(يتطلب الاشتراك)</span>
                                                 @endif
                                             @if ($isOpen)
+                                                </a>
+                                            @else
+                                                </span>
+                                            @endif
+                                        </li>
+                                    @endforeach
+                                    @foreach ($sidebarModule->exercises as $exerciseItem)
+                                        @php $exStatus = $exerciseStatus[$exerciseItem->id] ?? null; @endphp
+                                        <li>
+                                            @if ($levelEntitled)
+                                                <a href="{{ route('exercises.show', $exerciseItem) }}" class="flex items-start gap-3 rounded-xl bg-amber-50/60 px-2 py-2 text-secondary text-stone-700 transition-colors duration-150 hover:bg-amber-50">
+                                            @else
+                                                <span class="flex items-start gap-3 rounded-xl px-2 py-2 text-secondary text-stone-400">
+                                            @endif
+                                                <span @class([
+                                                    'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full',
+                                                    'bg-emerald-100 text-emerald-700' => $exStatus === \App\Enums\SubmissionStatus::Approved,
+                                                    'bg-amber-100 text-amber-700' => $exStatus === \App\Enums\SubmissionStatus::Pending || $exStatus === null,
+                                                    'bg-rose-100 text-rose-700' => $exStatus === \App\Enums\SubmissionStatus::NeedsRevision,
+                                                ])>
+                                                    @if ($exStatus === \App\Enums\SubmissionStatus::Approved)
+                                                        <x-heroicon-m-check class="size-3.5" aria-hidden="true" />
+                                                    @elseif ($exStatus === \App\Enums\SubmissionStatus::Pending)
+                                                        <x-heroicon-m-clock class="size-3.5" aria-hidden="true" />
+                                                    @else
+                                                        <x-heroicon-m-pencil class="size-3" aria-hidden="true" />
+                                                    @endif
+                                                </span>
+                                                <span class="min-w-0 flex-1">
+                                                    <span class="block text-meta font-medium text-amber-800">التمرين</span>
+                                                    <span class="line-clamp-2">{{ $exerciseItem->title }}</span>
+                                                    @if ($exStatus)
+                                                        <span class="mt-0.5 block text-meta text-stone-500">{{ $exStatus->getLabel() }}</span>
+                                                    @endif
+                                                </span>
+                                            @if ($levelEntitled)
                                                 </a>
                                             @else
                                                 </span>
