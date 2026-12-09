@@ -10,7 +10,7 @@
 | تحتاجه | ملاحظة |
 | --- | --- |
 | خادم VPS بنظام Ubuntu 24.04 | 2 جيجابايت ذاكرة على الأقل، ومساحة 25 جيجابايت. الفيديو لا يُخزَّن على الخادم بل في Cloudflare Stream. |
-| نطاق (دومين) | أضف سجل `A` يشير إلى عنوان الخادم، للنطاق ولـ `www`. |
+| نطاق (دومين) | أضف سجل `A` يشير إلى عنوان الخادم، للنطاق ولـ `www`. أو نطاقاً فرعياً مثل `dhakaa.example.com` بسجل `A` واحد. |
 | دخول SSH إلى الخادم | بمفتاح لا بكلمة مرور إن أمكن. |
 | حساب بريد SMTP | لرسائل التفعيل والمراجعة والشهادات (مثل Zoho Mail أو Amazon SES أو Brevo). |
 | مفاتيح ماي فاتورة الفعلية | من بوابة التاجر. |
@@ -122,6 +122,8 @@ sudo find storage bootstrap/cache -type d -exec chmod g+s {} \;
 ```sh
 sudo cp deploy/nginx.conf /etc/nginx/sites-available/dhakaa
 sudo sed -i 's/example.com/نطاقك.com/g' /etc/nginx/sites-available/dhakaa
+# نطاق فرعي بلا www؟ اجعل server_name النطاق وحده:
+# sudo sed -i 's/server_name .*;/server_name نطاقك.com;/' /etc/nginx/sites-available/dhakaa
 sudo ln -s /etc/nginx/sites-available/dhakaa /etc/nginx/sites-enabled/dhakaa
 sudo rm -f /etc/nginx/sites-enabled/default
 
@@ -145,6 +147,8 @@ sudo systemctl restart php8.3-fpm
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx -d نطاقك.com -d www.نطاقك.com --redirect
 ```
+
+للنطاق الفرعي احذف `-d www.نطاقك.com`، فلا سجل له.
 
 يجدّد certbot الشهادة تلقائياً.
 
