@@ -41,4 +41,12 @@ final class Arabic
     {
         return self::count($n, ['مستوى واحد', 'مستويان', 'مستويات', 'مستوى', 'مستوى']);
     }
+
+    /**
+     * مدة الدرس بالدقائق مقرّبة (أقل من دقيقة تُعدّ دقيقة).
+     */
+    public static function minutes(int $seconds): string
+    {
+        return self::count(max(1, (int) round($seconds / 60)), ['دقيقة واحدة', 'دقيقتان', 'دقائق', 'دقيقة', 'دقيقة']);
+    }
 }

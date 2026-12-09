@@ -16,6 +16,7 @@
         <script>document.documentElement.classList.add('js')</script>
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @stack('head')
     </head>
     <body {{ $attributes->merge(['class' => 'min-h-screen bg-canvas font-sans text-ink antialiased']) }}>
         <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">تخطَّ إلى المحتوى</a>

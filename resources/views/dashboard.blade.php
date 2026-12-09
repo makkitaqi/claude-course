@@ -30,8 +30,8 @@
                 </p>
 
                 @if ($course)
-                    <div class="mt-7 flex max-w-md items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-3 pe-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
-                        <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-400 to-brand-600 text-white">
+                    <{{ $nextLesson ? 'a' : 'div' }} @if ($nextLesson) href="{{ route('lessons.show', $nextLesson) }}" @endif class="group mt-7 flex max-w-md items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-3 pe-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.1]">
+                        <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-400 to-brand-600 text-white transition-transform duration-200 group-hover:scale-105">
                             <x-heroicon-s-play class="size-5" aria-hidden="true" />
                         </span>
                         <div class="min-w-0">
@@ -40,10 +40,10 @@
                                 <p class="truncate text-body font-medium text-white">{{ $nextLesson->title }}</p>
                                 <p class="truncate text-meta text-stone-400">{{ $nextLessonLevel?->title }} · {{ $nextLessonModule?->title }}</p>
                             @else
-                                <p class="text-body font-medium text-white">أكملت كل الدروس. أحسنت.</p>
+                                <p class="text-body font-medium text-white">أكملت كل الدروس المتاحة لك. أحسنت.</p>
                             @endif
                         </div>
-                    </div>
+                    </{{ $nextLesson ? 'a' : 'div' }}>
                 @endif
             </div>
 
@@ -132,7 +132,13 @@
                             <div class="min-w-0 flex-1 pt-0.5">
                                 <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                                     <div>
-                                        <h3 class="text-body font-semibold text-ink">{{ $item->model->title }}</h3>
+                                        <h3 class="text-body font-semibold text-ink">
+                                            @if ($item->resume)
+                                                <a href="{{ route('lessons.show', $item->resume) }}" class="transition-colors hover:text-brand-700">{{ $item->model->title }}</a>
+                                            @else
+                                                {{ $item->model->title }}
+                                            @endif
+                                        </h3>
                                         <p class="mt-0.5 text-secondary text-stone-600">{{ Arabic::modules($item->model->modules_count) }} · {{ Arabic::lessons($item->lessons_total) }}</p>
                                     </div>
                                     <span @class([

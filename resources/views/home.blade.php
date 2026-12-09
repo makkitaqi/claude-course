@@ -211,13 +211,15 @@
                                                     </h3>
                                                     <ul class="mt-3 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200">
                                                         @foreach ($module->lessons as $lesson)
-                                                            <li class="group/row flex items-center gap-3 px-4 py-3 text-secondary text-stone-700 transition-colors duration-150 hover:bg-canvas">
+                                                            <li class="group/row relative flex items-center gap-3 px-4 py-3 text-secondary text-stone-700 transition-colors duration-150 hover:bg-canvas">
                                                                 <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 transition-colors duration-150 group-hover/row:bg-brand-600 group-hover/row:text-white">
                                                                     <x-heroicon-s-play class="size-3.5" aria-hidden="true" />
                                                                 </span>
-                                                                <span class="flex-1">{{ $lesson->title }}</span>
                                                                 @if ($lesson->is_free_preview)
-                                                                    <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-meta font-medium text-emerald-800">مجاني</span>
+                                                                    <a href="{{ route('lessons.show', $lesson) }}" class="flex-1 font-medium text-ink underline-offset-4 after:absolute after:inset-0 hover:underline">{{ $lesson->title }}</a>
+                                                                    <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-meta font-medium text-emerald-800">شاهده مجاناً</span>
+                                                                @else
+                                                                    <span class="flex-1">{{ $lesson->title }}</span>
                                                                 @endif
                                                             </li>
                                                         @endforeach

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Lessons\Schemas;
 
+use App\Filament\Forms\Components\VideoUpload;
 use App\Models\Module;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -18,7 +19,6 @@ class LessonForm
     {
         return $schema->components([
             Section::make('بيانات الدرس')
-                ->description('رفع الفيديو وربطه بالدرس يأتي مع المشغّل المحمي في المرحلة 2.')
                 ->columns(2)
                 ->columnSpanFull()
                 ->schema(self::fields()),
@@ -45,6 +45,9 @@ class LessonForm
                 ->label('العنوان')
                 ->required()
                 ->maxLength(255),
+            VideoUpload::make('video_id')
+                ->label('الفيديو')
+                ->columnSpanFull(),
             Textarea::make('summary')
                 ->label('ملخص الدرس وملاحظاته')
                 ->rows(4)

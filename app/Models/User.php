@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'phone', 'password', 'status'])]
@@ -79,6 +80,25 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     public function entitlements(): HasMany
     {
         return $this->hasMany(Entitlement::class);
+    }
+
+    /**
+     * المستويات التي يحق للطالب مشاهدتها الآن (اشتراكات غير منتهية).
+     *
+     * @return Collection<int, int>
+     */
+    public function entitledLevelIds(): Collection
+    {
+        return $this->entitlements()->active()->pluck('level_id');
+    }
+
+    /**
+     * الطالب يشاهد الدرس إن كان تعريفياً مجانياً أو كان مشتركاً في مستواه.
+     */
+    public function canWatch(Lesson $lesson, ?Collection $entitledLevelIds = null): bool
+    {
+        return $lesson->is_free_preview
+            || ($entitledLevelIds ?? $this->entitledLevelIds())->contains($lesson->module->level_id);
     }
 
     public function orders(): HasMany

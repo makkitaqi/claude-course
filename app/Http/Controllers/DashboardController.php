@@ -22,7 +22,7 @@ class DashboardController extends Controller
             ->with([
                 'levels' => fn ($q) => $q->withCount('modules'),
                 'levels.lessons',
-                'levels.modules.lessons:id,module_id,title,position',
+                'levels.modules.lessons:id,module_id,title,position,is_free_preview',
                 'levels.modules.exercises:id,module_id',
             ])
             ->oldest()
@@ -36,9 +36,14 @@ class DashboardController extends Controller
         $levels = ($course?->levels ?? collect())->map(function ($level) use ($completedLessonIds, $entitledLevelIds, $certifiedLevelIds) {
             $total = $level->lessons->count();
             $done = $level->lessons->pluck('id')->intersect($completedLessonIds)->count();
+            $levelLessons = $level->modules->flatMap->lessons;
 
             return (object) [
                 'model' => $level,
+                // أول درس لم يكمله الطالب في مستوى مشترك فيه، ليتابع منه
+                'resume' => $entitledLevelIds->contains($level->id)
+                    ? ($levelLessons->first(fn (Lesson $lesson) => ! $completedLessonIds->contains($lesson->id)) ?? $levelLessons->first())
+                    : null,
                 'lessons_total' => $total,
                 'lessons_done' => $done,
                 'percent' => $total > 0 ? (int) round($done / $total * 100) : 0,
@@ -52,7 +57,9 @@ class DashboardController extends Controller
 
         $modules = ($course?->levels ?? collect())->flatMap->modules;
 
-        $nextLesson = $modules->flatMap->lessons->first(fn (Lesson $lesson) => ! $completedLessonIds->contains($lesson->id));
+        // الدرس التالي: أول درس لم يكتمل من الدروس المتاحة للطالب (مجانية أو في مستوى مشترك فيه)
+        $nextLesson = $modules->flatMap->lessons->first(fn (Lesson $lesson) => ! $completedLessonIds->contains($lesson->id)
+            && ($lesson->is_free_preview || $entitledLevelIds->contains($modules->firstWhere('id', $lesson->module_id)?->level_id)));
         $nextLessonModule = $nextLesson ? $modules->firstWhere('id', $nextLesson->module_id) : null;
 
         return view('dashboard', [

@@ -143,11 +143,13 @@ if ('IntersectionObserver' in window) {
         }
     });
 
+    // كل عنصر مراقَب يفعّل العناصر المرتبطة به
+    const targets = new Map();
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    activate(entry.target);
+                    targets.get(entry.target)?.forEach(activate);
                     observer.unobserve(entry.target);
                 }
             });
@@ -155,7 +157,14 @@ if ('IntersectionObserver' in window) {
         { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
     );
 
-    [...reveals, ...fills, ...counters].forEach((el) => observer.observe(el));
+    const watch = (el, target = el) => {
+        targets.set(target, [...(targets.get(target) ?? []), el]);
+        observer.observe(target);
+    };
+
+    [...reveals, ...counters].forEach((el) => watch(el));
+    // شريط التقدم يبدأ بعرض صفر، والمتصفح لا يعدّ العنصر الصفري ظاهراً دائماً، فنراقب مساره
+    fills.forEach((el) => watch(el, el.parentElement ?? el));
 } else {
     [...reveals, ...fills, ...counters].forEach(activate);
 }

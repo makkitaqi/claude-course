@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/css/fonts.css', 'resources/js/app.js', 'resources/css/filament/admin/theme.css'],
+            input: ['resources/css/app.css', 'resources/css/fonts.css', 'resources/js/app.js', 'resources/css/filament/admin/theme.css', 'resources/js/admin/video-upload.js', 'resources/js/lesson-player.js'],
             refresh: true,
         }),
         tailwindcss(),
