@@ -21,3 +21,24 @@ function fakeStreamConfig(array $overrides = []): void
         'max_duration_seconds' => 7200,
     ], $overrides));
 }
+
+/**
+ * مفاتيح ماي فاتورة وهمية للاختبارات؛ الطلبات كلها تمر عبر Http::fake.
+ */
+function fakeMyFatoorahConfig(): void
+{
+    config()->set('services.myfatoorah', ['api_key' => 'mf-test-key', 'base_url' => 'https://mf.test']);
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function myFatoorahStatus(string $invoiceId, string $status, float $amount, ?int $orderId = null): array
+{
+    return ['IsSuccess' => true, 'Message' => '', 'Data' => [
+        'InvoiceId' => (int) $invoiceId,
+        'InvoiceStatus' => $status,
+        'InvoiceValue' => $amount,
+        'CustomerReference' => $orderId === null ? null : (string) $orderId,
+    ]];
+}

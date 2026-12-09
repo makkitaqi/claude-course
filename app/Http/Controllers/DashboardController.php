@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\SubmissionStatus;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Services\Checkout;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -14,7 +15,7 @@ class DashboardController extends Controller
      * لوحة التعلم: نظرة سريعة على تقدم الطالب من بياناته الفعلية
      * (الدروس المكتملة، التمارين المقبولة، المستويات المتاحة، الشهادات).
      */
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request, Checkout $checkout): View
     {
         $user = $request->user();
 
@@ -62,9 +63,14 @@ class DashboardController extends Controller
             && ($lesson->is_free_preview || $entitledLevelIds->contains($modules->firstWhere('id', $lesson->module_id)?->level_id)));
         $nextLessonModule = $nextLesson ? $modules->firstWhere('id', $nextLesson->module_id) : null;
 
+        $subscribed = $course && $checkout->hasAccess($user, $course);
+
         return view('dashboard', [
             'user' => $user,
             'course' => $course,
+            'subscribed' => $subscribed,
+            'subscribedSince' => $subscribed ? $user->entitlements()->active()->min('granted_at') : null,
+            'forSale' => $checkout->isForSale($course),
             'levels' => $levels,
             'nextLesson' => $nextLesson,
             'nextLessonModule' => $nextLessonModule,

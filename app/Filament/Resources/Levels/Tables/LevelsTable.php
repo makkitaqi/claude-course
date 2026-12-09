@@ -23,8 +23,6 @@ class LevelsTable
                 TextColumn::make('position')->label('#'),
                 TextColumn::make('title')->label('المستوى')->searchable(),
                 TextColumn::make('course.title')->label('الدورة')->toggleable(),
-                TextColumn::make('price')->label('السعر')->money('SAR', locale: 'ar')->sortable(),
-                TextColumn::make('unlock_threshold')->label('نسبة فتح التالي')->suffix('٪'),
                 TextColumn::make('modules_count')->label('الوحدات')->counts('modules'),
                 TextColumn::make('lessons_count')->label('الدروس')->counts('lessons'),
             ])

@@ -38,8 +38,6 @@ class LevelsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('position')->label('#'),
                 TextColumn::make('title')->label('المستوى'),
-                TextColumn::make('price')->label('السعر')->money('SAR', locale: 'ar'),
-                TextColumn::make('unlock_threshold')->label('نسبة فتح التالي')->suffix('٪'),
                 TextColumn::make('modules_count')->label('الوحدات')->counts('modules'),
             ])
             ->headerActions([

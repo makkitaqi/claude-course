@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasPosition;
+use App\Services\Checkout;
 use Database\Factories\LevelFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -29,6 +30,9 @@ class Level extends Model
 
     protected static function booted(): void
     {
+        // من اشترك في الدورة يحصل على أي مستوى يُضاف إليها لاحقاً
+        static::created(fn (Level $level) => app(Checkout::class)->extendToNewLevel($level));
+
         static::creating(function (Level $level): void {
             $level->unlock_threshold ??= config('platform.unlock_threshold');
         });

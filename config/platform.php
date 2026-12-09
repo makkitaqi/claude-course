@@ -8,6 +8,9 @@ return [
 
     'currency' => 'SAR',
 
+    // الأسعار شاملة ضريبة القيمة المضافة (قرار المالك)، ويظهر مقدارها في الإيصال.
+    'vat_rate' => (float) env('PLATFORM_VAT_RATE', 15),
+
     // نسبة إكمال المستوى (٪) المطلوبة لفتح المستوى التالي، ما لم يحدد المستوى نسبة خاصة به.
     'unlock_threshold' => (int) env('PLATFORM_UNLOCK_THRESHOLD', 80),
 

@@ -43,24 +43,6 @@ class LevelForm
                 ->label('الوصف ومعيار الإتمام')
                 ->rows(3)
                 ->columnSpanFull(),
-            TextInput::make('price')
-                ->label('السعر')
-                ->numeric()
-                ->minValue(0)
-                ->step('0.01')
-                ->suffix('ر.س')
-                ->required()
-                ->default(0),
-            TextInput::make('unlock_threshold')
-                ->label('نسبة الإكمال لفتح المستوى التالي')
-                ->helperText('نسبة الدروس المكتملة مع التمرين في هذا المستوى.')
-                ->numeric()
-                ->integer()
-                ->minValue(1)
-                ->maxValue(100)
-                ->suffix('٪')
-                ->required()
-                ->default(fn (): int => (int) config('platform.unlock_threshold')),
         ]));
     }
 }

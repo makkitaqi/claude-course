@@ -2,7 +2,6 @@
     use App\Support\Arabic;
     $firstName = \Illuminate\Support\Str::before(trim($user->name), ' ') ?: $user->name;
     $overall = ($stats['lessons'][1] ?? 0) > 0 ? (int) round($stats['lessons'][0] / $stats['lessons'][1] * 100) : 0;
-    $unlockThreshold = (int) config('platform.unlock_threshold');
 @endphp
 <x-layouts.app title="لوحة التعلم">
     @if (request()->boolean('verified'))
@@ -177,13 +176,33 @@
             </section>
 
             <div class="space-y-6">
-                {{-- ===== قاعدة فتح المستويات ===== --}}
-                <section data-reveal style="--reveal-delay: 280ms" class="relative overflow-hidden rounded-3xl border border-brand-200 bg-linear-to-br from-brand-50 to-white p-6" aria-labelledby="unlock-title">
+                {{-- ===== الاشتراك ===== --}}
+                <section data-reveal style="--reveal-delay: 280ms" class="relative overflow-hidden rounded-3xl border border-brand-200 bg-linear-to-br from-brand-50 to-white p-6" aria-labelledby="subscription-title">
                     <span class="flex size-10 items-center justify-center rounded-xl bg-white text-brand-600 ring-1 ring-brand-200">
-                        <x-heroicon-o-key class="size-5" aria-hidden="true" />
+                        <x-dynamic-component :component="$subscribed ? 'heroicon-o-check-badge' : 'heroicon-o-sparkles'" class="size-5" aria-hidden="true" />
                     </span>
-                    <h2 id="unlock-title" class="mt-4 text-body font-semibold text-ink">كيف يُفتح المستوى التالي؟</h2>
-                    <p class="mt-1.5 text-secondary text-stone-700">أكمل {{ $unlockThreshold }}٪ من دروس مستواك الحالي مع تسليم تمرينه، فيُفتح المستوى الذي يليه.</p>
+                    @if ($subscribed)
+                        <h2 id="subscription-title" class="mt-4 text-body font-semibold text-ink">مشترك في الدورة كاملة</h2>
+                        <p class="mt-1.5 text-secondary text-stone-700">
+                            المستويات كلها مفتوحة لك منذ {{ \Illuminate\Support\Carbon::parse($subscribedSince)->translatedFormat('j F Y') }}.
+                        </p>
+                        <a href="{{ route('orders.index') }}" class="mt-3 inline-flex items-center gap-1.5 text-secondary font-medium text-brand-700 hover:underline">
+                            مشترياتي
+                            <x-heroicon-m-arrow-left class="size-4" aria-hidden="true" />
+                        </a>
+                    @elseif ($forSale)
+                        <h2 id="subscription-title" class="mt-4 text-body font-semibold text-ink">اشترك في الدورة كاملة</h2>
+                        <p class="mt-1.5 text-secondary text-stone-700">
+                            المستويات الأربعة بدروسها وتمارينها مقابل <bdi dir="ltr" class="font-semibold text-ink">{{ \App\Support\Money::format($course->price) }}</bdi> ر.س شاملة الضريبة.
+                        </p>
+                        <x-ui.button :href="route('checkout.show')" size="sm" class="mt-4">
+                            اشترك الآن
+                            <x-heroicon-m-arrow-left class="size-4 transition-transform duration-200 group-hover/btn:-translate-x-0.5" aria-hidden="true" />
+                        </x-ui.button>
+                    @else
+                        <h2 id="subscription-title" class="mt-4 text-body font-semibold text-ink">الاشتراك يُفتح قريباً</h2>
+                        <p class="mt-1.5 text-secondary text-stone-700">شاهد الدرس التعريفي الآن، وسنعلن سعر الدورة قريباً.</p>
+                    @endif
                 </section>
 
                 {{-- ===== الجلسات المباشرة ===== --}}

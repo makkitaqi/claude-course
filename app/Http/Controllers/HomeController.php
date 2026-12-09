@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Services\Checkout;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -10,7 +11,7 @@ class HomeController extends Controller
     /**
      * الصفحة الرئيسية: تعريف بالدورة ومنهجها (المستويات والوحدات والدروس) بدون أي فيديو.
      */
-    public function __invoke(): View
+    public function __invoke(Checkout $checkout): View
     {
         $course = Course::published()
             ->with([
@@ -31,7 +32,8 @@ class HomeController extends Controller
                 'exercises' => $modules->sum(fn ($module) => $module->exercises->count()),
             ],
             'previewModule' => $modules->first(),
-            'unlockThreshold' => (int) config('platform.unlock_threshold'),
+            'forSale' => $checkout->isForSale($course),
+            'subscribed' => $course && auth()->check() && $checkout->hasAccess(auth()->user(), $course),
         ]);
     }
 }

@@ -70,7 +70,7 @@ it('locks a paid lesson for a student without a subscription, even with its addr
 
     $this->actingAs($this->student)->get(route('lessons.show', $this->paidLesson))
         ->assertForbidden()
-        ->assertSee('هذا الدرس ضمن «'.$this->level->title.'»')
+        ->assertSee('هذا الدرس للمشتركين في الدورة')
         ->assertDontSee($uid);
 });
 

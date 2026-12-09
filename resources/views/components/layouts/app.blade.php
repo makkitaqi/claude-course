@@ -38,6 +38,7 @@
                     <div class="my-1 border-t border-stone-100"></div>
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-secondary text-stone-700 hover:bg-canvas sm:hidden"><x-heroicon-o-squares-2x2 class="size-5 text-stone-400" aria-hidden="true" />لوحة التعلم</a>
                     <a href="{{ route('home') }}#curriculum" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-secondary text-stone-700 hover:bg-canvas sm:hidden"><x-heroicon-o-queue-list class="size-5 text-stone-400" aria-hidden="true" />منهج الدورة</a>
+                    <a href="{{ route('orders.index') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-secondary text-stone-700 hover:bg-canvas"><x-heroicon-o-receipt-percent class="size-5 text-stone-400" aria-hidden="true" />مشترياتي</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-start text-secondary text-stone-700 hover:bg-red-50 hover:text-red-700">

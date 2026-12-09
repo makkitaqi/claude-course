@@ -103,7 +103,7 @@
                 @foreach ([
                     ['icon' => 'heroicon-o-play-circle', 'title' => 'دروس فيديو قصيرة', 'text' => 'كل درس بين 8 و15 دقيقة، تشاهده داخل المنصة وتكمل من حيث توقفت.', 'tone' => 'from-brand-400 to-brand-600'],
                     ['icon' => 'heroicon-o-pencil-square', 'title' => 'تمرين من واقع عملك', 'text' => 'في نهاية كل وحدة تمرين تسلّمه نصاً أو ملفاً، ويرد عليك فريق الدورة بملاحظاته.', 'tone' => 'from-amber-400 to-amber-600'],
-                    ['icon' => 'heroicon-o-chart-bar', 'title' => 'تقدّم على مستويات', 'text' => "يُفتح المستوى التالي بعد إكمال {$unlockThreshold}٪ من دروس مستواك مع تمرينه.", 'tone' => 'from-rose-400 to-rose-600'],
+                    ['icon' => 'heroicon-o-chart-bar', 'title' => 'أربعة مستويات متدرجة', 'text' => 'من الأساسيات إلى الأتمتة والوكلاء، واشتراكك يفتحها كلها من أول يوم.', 'tone' => 'from-rose-400 to-rose-600'],
                     ['icon' => 'heroicon-o-academic-cap', 'title' => 'شهادة لكل مستوى', 'text' => 'تصدر تلقائياً عند إتمام المستوى، برقم تسلسلي يتحقق منه أي شخص.', 'tone' => 'from-emerald-400 to-emerald-600'],
                 ] as $feature)
                     <div data-reveal style="--reveal-delay: {{ $loop->index * 90 }}ms"
@@ -142,7 +142,7 @@
                     @foreach ([
                         ['title' => 'أنشئ حسابك', 'text' => 'بالبريد ورقم الجوال، وفعّل بريدك في دقيقة.'],
                         ['title' => 'شاهد الدرس التعريفي', 'text' => 'الدرس الأول مجاني، لتعرف أسلوب الدورة قبل الاشتراك.'],
-                        ['title' => 'اشترك في المستوى', 'text' => 'كل مستوى يُشترى وحده، وتفتح دروسه ووحداته فوراً.'],
+                        ['title' => 'اشترك في الدورة', 'text' => 'اشتراك واحد يفتح المستويات الأربعة بدروسها وتمارينها فوراً.'],
                         ['title' => 'طبّق واحصل على الشهادة', 'text' => 'سلّم تمارينك، وأكمل المستوى، وتصدر شهادتك تلقائياً.'],
                     ] as $step)
                         <li data-reveal style="--reveal-delay: {{ 150 + $loop->index * 120 }}ms" class="relative flex gap-5 md:flex-col md:items-center md:text-center">
@@ -244,6 +244,73 @@
             </div>
         </section>
 
+        {{-- ===== الاشتراك ===== --}}
+        <section id="pricing" class="relative isolate overflow-hidden">
+            <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+                <div data-motion="decorative" class="absolute -right-40 top-10 size-[30rem] rounded-full bg-brand-200/40 blur-3xl animate-drift-slow"></div>
+            </div>
+            <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_26rem] lg:py-32">
+                <div data-reveal>
+                    <p class="text-secondary font-medium text-brand-600">الاشتراك</p>
+                    <h2 class="mt-3 text-balance text-heading font-semibold text-ink sm:text-title">اشتراك واحد يفتح الدورة كاملة</h2>
+                    <p class="mt-4 max-w-xl text-lead text-stone-600">تدفع مرة واحدة، وتبدأ من أي مستوى تريد. والأهم أنك لا تتعلم وحدك: فريق الدورة يراجع تمارينك ويرافقك في الجلسات المباشرة.</p>
+                    <dl class="mt-8 grid max-w-xl grid-cols-2 gap-4">
+                        <div class="rounded-2xl border border-stone-900/10 bg-white p-4">
+                            <dt class="text-secondary text-stone-600">يبدأ وصولك</dt>
+                            <dd class="mt-1 text-body font-semibold text-ink">فور الدفع</dd>
+                        </div>
+                        <div class="rounded-2xl border border-stone-900/10 bg-white p-4">
+                            <dt class="text-secondary text-stone-600">الدفع</dt>
+                            <dd class="mt-1 text-body font-semibold text-ink">آمن عبر ماي فاتورة</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div data-reveal style="--reveal-delay: 120ms" class="relative overflow-hidden rounded-3xl border border-stone-900/10 bg-white p-7 shadow-[0_30px_60px_-40px_rgb(61_20_10/0.4)] sm:p-8">
+                    <div class="absolute inset-x-0 top-0 h-1 bg-linear-to-l from-brand-400 via-brand-500 to-brand-700" aria-hidden="true"></div>
+                    <p class="flex items-center justify-between text-secondary font-medium text-stone-600">
+                        الدورة كاملة
+                        <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-meta font-medium text-brand-700">{{ \App\Support\Arabic::levels($stats['levels']) }}</span>
+                    </p>
+                    @if ($forSale)
+                        <p class="mt-4 flex items-baseline gap-2 text-ink">
+                            <bdi dir="ltr" class="text-display font-semibold tabular-nums">{{ \App\Support\Money::format($course->price) }}</bdi>
+                            <span class="text-lead font-medium text-stone-600">ر.س</span>
+                        </p>
+                        <p class="mt-1 text-secondary text-stone-500">شامل ضريبة القيمة المضافة · دفعة واحدة</p>
+                    @else
+                        <p class="mt-4 text-heading font-semibold text-ink">يُعلن السعر قريباً</p>
+                        <p class="mt-1 text-secondary text-stone-500">أنشئ حسابك الآن وشاهد الدرس التعريفي مجاناً.</p>
+                    @endif
+
+                    <ul class="mt-6 space-y-3 border-t border-stone-100 pt-6 text-secondary text-stone-700">
+                        @foreach ([
+                            \App\Support\Arabic::levels($stats['levels']).' و'.\App\Support\Arabic::modules($stats['modules']).' و'.\App\Support\Arabic::lessons($stats['lessons']),
+                            'تمرين في كل وحدة يراجعه فريق الدورة بملاحظاته',
+                            'جلسات مباشرة للأسئلة والتطبيق',
+                            'شهادة إتمام لكل مستوى برقم تسلسلي',
+                            'تشاهد من الحاسب أو الجوال وتكمل من حيث توقفت',
+                        ] as $feature)
+                            <li class="flex items-start gap-2.5"><x-heroicon-s-check-circle class="mt-0.5 size-5 shrink-0 text-brand-500" aria-hidden="true" />{{ $feature }}</li>
+                        @endforeach
+                    </ul>
+
+                    <div class="mt-7">
+                        @if ($subscribed)
+                            <x-ui.button :href="route('dashboard')" class="w-full">أنت مشترك، انتقل إلى لوحة التعلم</x-ui.button>
+                        @elseif ($forSale)
+                            <x-ui.button :href="route('checkout.show')" size="lg" class="w-full">
+                                اشترك الآن
+                                <x-heroicon-m-arrow-left class="size-5 transition-transform duration-200 group-hover/btn:-translate-x-1" aria-hidden="true" />
+                            </x-ui.button>
+                        @else
+                            <x-ui.button :href="route('register')" size="lg" class="w-full">أنشئ حسابك</x-ui.button>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {{-- ===== الأسئلة الشائعة ===== --}}
         <section id="faq" class="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
             <div class="grid gap-12 lg:grid-cols-[1fr_2fr]">
@@ -257,9 +324,9 @@
                     @foreach ([
                         ['q' => 'هل أحتاج خلفية تقنية؟', 'a' => 'لا. الدورة مصممة لموظفين بلا خلفية في الذكاء الاصطناعي، وتبدأ من أول محادثة مع Claude.'],
                         ['q' => 'كيف أشاهد الدروس؟', 'a' => 'الدروس فيديو مسجّل تشاهده داخل المنصة من الحاسب أو الجوال، ويحفظ موضع توقفك. بعض الوحدات قد ترافقها جلسة مباشرة اختيارية.'],
-                        ['q' => 'متى يُفتح المستوى التالي؟', 'a' => "بعد إكمال {$unlockThreshold}٪ من دروس مستواك الحالي مع تسليم تمرينه."],
+                        ['q' => 'ماذا يشمل الاشتراك؟', 'a' => 'اشتراك واحد في الدورة كاملة يفتح المستويات الأربعة فوراً بدروسها وتمارينها وجلساتها المباشرة. السعر شامل ضريبة القيمة المضافة.'],
                         ['q' => 'هل أحصل على شهادة؟', 'a' => 'نعم، شهادة PDF لكل مستوى تصدر تلقائياً بعد إتمامه، ولها رقم تسلسلي يتحقق منه أي شخص.'],
-                        ['q' => 'هل يمكن مشاركة الحساب أو تحميل الفيديو؟', 'a' => 'لا. الحساب شخصي ويعمل على جهازين كحد أقصى، والفيديو يُشاهد داخل المنصة فقط وعليه اسم المشترك.'],
+                        ['q' => 'هل يمكن مشاركة الحساب أو تحميل الفيديو؟', 'a' => 'لا. الحساب شخصي، والدروس تُشاهد داخل المنصة فقط بمشغّل لا يتيح التنزيل.'],
                     ] as $item)
                         <details data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms" class="group rounded-2xl border border-stone-900/10 bg-white transition-[border-color,box-shadow] duration-300 open:border-brand-200 open:shadow-[0_18px_40px_-30px_rgb(61_20_10/0.45)]">
                             <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-body font-medium text-ink sm:px-6 sm:text-lead">
@@ -286,7 +353,7 @@
 
                 <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                     <div>
-                        <h2 class="text-balance text-heading font-semibold sm:text-title">ابدأ بالمستوى الأول اليوم</h2>
+                        <h2 class="text-balance text-heading font-semibold sm:text-title">ابدأ رحلتك مع Claude اليوم</h2>
                         <p class="mt-3 max-w-xl text-lead text-brand-100">أنشئ حسابك، وشاهد الدرس التعريفي مجاناً، ثم تابع حين تكون جاهزاً.</p>
                     </div>
                     <div class="flex flex-wrap gap-3">

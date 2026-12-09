@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['title', 'slug', 'description', 'cover', 'is_published'])]
+#[Fillable(['title', 'slug', 'description', 'price', 'cover', 'is_published'])]
 class Course extends Model
 {
     /** @use HasFactory<CourseFactory> */
@@ -20,6 +20,7 @@ class Course extends Model
     {
         return [
             'is_published' => 'boolean',
+            'price' => 'decimal:2',
         ];
     }
 

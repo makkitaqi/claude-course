@@ -82,29 +82,27 @@ it('requires a unique latin slug for the course', function () {
         ->assertHasFormErrors(['slug']);
 });
 
-it('creates a level at the end of its course with the default unlock threshold', function () {
+it('creates a level at the end of its course', function () {
     $course = Course::factory()->create();
     Level::factory()->for($course)->count(2)->create();
 
     Livewire::test(CreateLevel::class)
-        ->fillForm(['course_id' => $course->id, 'title' => 'مستوى جديد', 'price' => 149])
+        ->fillForm(['course_id' => $course->id, 'title' => 'مستوى جديد'])
         ->call('create')
         ->assertHasNoFormErrors();
 
-    $level = Level::where('title', 'مستوى جديد')->sole();
-
-    expect($level->position)->toBe(3)
-        ->and($level->unlock_threshold)->toBe(80)
-        ->and($level->price)->toBe('149.00');
+    expect(Level::where('title', 'مستوى جديد')->sole()->position)->toBe(3);
 });
 
-it('keeps the unlock threshold between 1 and 100', function () {
-    $level = Level::factory()->create();
+it('prices the whole course, including VAT, from the course form', function () {
+    $course = Course::factory()->create();
 
-    Livewire::test(EditLevel::class, ['record' => $level->getRouteKey()])
-        ->fillForm(['unlock_threshold' => 120])
+    Livewire::test(EditCourse::class, ['record' => $course->getRouteKey()])
+        ->fillForm(['price' => 990])
         ->call('save')
-        ->assertHasFormErrors(['unlock_threshold' => 'max']);
+        ->assertHasNoFormErrors();
+
+    expect($course->fresh()->price)->toBe('990.00');
 });
 
 it('adds a module to a level from the level page', function () {

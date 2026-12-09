@@ -34,6 +34,15 @@ class CourseForm
                             ->label('الوصف')
                             ->rows(4)
                             ->columnSpanFull(),
+                        TextInput::make('price')
+                            ->label('سعر الاشتراك في الدورة كاملة')
+                            ->helperText('شامل ضريبة القيمة المضافة. يظهر للزوار في قسم الاشتراك، وعند الصفر لا يُتاح الشراء.')
+                            ->numeric()
+                            ->minValue(0)
+                            ->step('0.01')
+                            ->suffix('ر.س')
+                            ->required()
+                            ->default(0),
                         FileUpload::make('cover')
                             ->label('صورة الغلاف')
                             ->image()
