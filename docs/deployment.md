@@ -125,7 +125,8 @@ sudo cp deploy/nginx.conf /etc/nginx/sites-available/dhakaa
 sudo sed -i 's/example.com/نطاقك.com/g' /etc/nginx/sites-available/dhakaa
 # نطاق فرعي بلا www؟ اجعل server_name النطاق وحده:
 # sudo sed -i 's/server_name .*;/server_name نطاقك.com;/' /etc/nginx/sites-available/dhakaa
-sudo ln -s /etc/nginx/sites-available/dhakaa /etc/nginx/sites-enabled/dhakaa
+# بامتداد .conf: بعض الخوادم تقرأ من sites-enabled الملفات المنتهية به فقط
+sudo ln -s /etc/nginx/sites-available/dhakaa /etc/nginx/sites-enabled/dhakaa.conf
 sudo rm -f /etc/nginx/sites-enabled/default
 
 sudo cp deploy/php.ini /etc/php/8.3/fpm/conf.d/99-dhakaa.ini
