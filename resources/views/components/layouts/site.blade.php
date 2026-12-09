@@ -97,7 +97,7 @@
 
         <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-4 pb-10 pt-16 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr]">
             <div class="col-span-2 max-w-sm md:col-span-1">
-                <x-logo inverse />
+                <x-logo inverse latin />
                 <p class="mt-5 text-secondary text-stone-400">دورة عملية عن بعد تعلّم الموظفين العمل مع Claude، من كتابة أول طلب إلى أتمتة المهام وبناء الوكلاء.</p>
                 @guest
                     <x-ui.button :href="route('register')" variant="inverse" size="sm" class="mt-6">
@@ -128,8 +128,10 @@
             </nav>
         </div>
 
-        {{-- اسم المنصة بخط كبير يتلاشى للأسفل --}}
-        <p class="pointer-events-none select-none overflow-hidden whitespace-nowrap px-4 max-sm:hidden text-center text-[clamp(1.75rem,5.6vw,5rem)] font-semibold leading-[1.45] text-transparent bg-linear-to-b from-white/[0.1] via-white/[0.05] to-white/[0.01] bg-clip-text" aria-hidden="true">{{ config('app.name') }}</p>
+        {{-- كلمة الشعار بحجم كبير تتلاشى للأسفل --}}
+        <div class="pointer-events-none select-none px-4 pb-2 pt-4 opacity-[0.07] [mask-image:linear-gradient(to_bottom,black_35%,transparent)] max-sm:hidden" aria-hidden="true">
+            <x-brand-logo variant="wordmark" class="mx-auto h-[clamp(5rem,13vw,10rem)] w-auto text-white" />
+        </div>
 
         <div class="border-t border-white/10">
             <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">

@@ -1,9 +1,9 @@
-@props(['inverse' => false])
-<a href="{{ route('home') }}" {{ $attributes->merge(['class' => 'group inline-flex items-center gap-2.5 rounded-lg']) }}>
-    <x-logo-mark class="size-9 shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover:-rotate-6" />
-    <span @class([
-        'whitespace-nowrap text-body font-semibold',
-        'text-ink' => ! $inverse,
-        'text-white' => $inverse,
-    ])>{{ config('app.name') }}</span>
+@props(['inverse' => false, 'latin' => false])
+<a href="{{ route('home') }}" {{ $attributes->merge(['class' => 'group inline-flex shrink-0 items-center rounded-lg']) }}>
+    <span class="sr-only">{{ config('app.name') }}، الصفحة الرئيسية</span>
+    @if ($latin)
+        <x-brand-logo variant="lockup" animated :class="$inverse ? 'h-16 w-auto text-white' : 'h-16 w-auto text-[#25160e]'" />
+    @else
+        <x-brand-logo variant="horizontal" animated :class="$inverse ? 'h-10 w-auto text-white' : 'h-10 w-auto text-[#25160e]'" />
+    @endif
 </a>
