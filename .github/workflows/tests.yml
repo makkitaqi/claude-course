@@ -1,11 +1,12 @@
 name: Tests
 
 on:
+  # main تختبره ورشة النشر (deploy.yml) قبل النشر، فلا يُختبر هنا مرتين
   push:
-    branches:
+    branches-ignore:
       - main
-      - master
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

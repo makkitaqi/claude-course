@@ -141,7 +141,7 @@ MYFATOORAH_BASE_URL=https://apitest.myfatoorah.com
 
 ## النشر على الخادم
 
-الدليل الكامل خطوة بخطوة في [`docs/deployment.md`](docs/deployment.md): تجهيز خادم Ubuntu 24.04 بـ Nginx وPHP 8.3 وMySQL، والتثبيت الأول، وHTTPS، والمجدول، والنسخ الاحتياطي، والتحديثات. الملفات الجاهزة في `deploy/`:
+الدليل الكامل خطوة بخطوة في [`docs/deployment.md`](docs/deployment.md): تجهيز خادم Ubuntu 24.04 بـ Nginx وPHP 8.3 وMySQL، والتثبيت الأول، وHTTPS، والمجدول، والنسخ الاحتياطي، والنشر التلقائي من GitHub. الملفات الجاهزة في `deploy/`:
 
 | الملف | الغرض |
 | --- | --- |
@@ -149,7 +149,10 @@ MYFATOORAH_BASE_URL=https://apitest.myfatoorah.com
 | `deploy/nginx.conf` | إعداد Nginx (الحد الأقصى للرفع، ومنع الملفات المخفية، وتخزين ملفات الواجهة) |
 | `deploy/php.ini` | حدود رفع الملفات والذاكرة لتوليد الشهادات |
 | `deploy/cron` | مجدول Laravel: مراجعة الدفع كل خمس دقائق، ونسخة احتياطية يومية |
-| `deploy/deploy.sh` | تحديث المنصة بعد كل تعديل |
+| `deploy/deploy.sh` | تحديث المنصة إلى آخر نسخة من `main` (يشغّله النشر التلقائي، ويصلح يدوياً) |
+| `deploy/github-deploy-key.sh` | ينشئ مفتاح النشر التلقائي المقيّد بتشغيل `deploy.sh` ويطبع أسرار GitHub |
+| `deploy/php-fpm-umask.conf` | يجعل ملفات PHP-FPM قابلة للكتابة لحساب المنصة |
+| `.github/workflows/deploy.yml` | النشر التلقائي: كل دمج في `main` يُختبر ثم يُنشر على الخادم عبر SSH |
 
 النسخة الاحتياطية اليومية لقاعدة البيانات بأمر `php artisan backup:database` (يعمل تلقائياً عبر المجدول)، وتُحفظ مضغوطة في `storage/app/private/backups` لمدة 14 يوماً.
 

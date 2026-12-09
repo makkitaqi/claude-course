@@ -62,6 +62,8 @@ return [
             'driver' => 'single',
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
+            // قابل للكتابة لمجموعة www-data: يكتب فيه PHP-FPM والمجدول وحساب النشر
+            'permission' => 0664,
             'replace_placeholders' => true,
         ],
 
@@ -69,6 +71,8 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
+            // قابل للكتابة لمجموعة www-data: يكتب فيه PHP-FPM والمجدول وحساب النشر
+            'permission' => 0664,
             'max_files' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
         ],

@@ -82,6 +82,10 @@ php artisan backup:database # نسخة احتياطية (يومياً عبر ا�
 
 ## النشر
 
-الدليل في `docs/deployment.md` والملفات في `deploy/` (Ubuntu 24.04، Nginx، PHP 8.3-FPM، MySQL). التحديث بـ `bash deploy/deploy.sh`.
+الدليل في `docs/deployment.md` والملفات في `deploy/` (Ubuntu 24.04، Nginx، PHP 8.3-FPM، MySQL). الخادم ينشر فرع `main` فقط:
+كل دفع إليه يشغّل `.github/workflows/deploy.yml` (الاختبارات عبر `tests.yml` ثم SSH)، والمفتاح على الخادم مقيّد بتشغيل
+`deploy/deploy.sh` الذي يقبل رقم commit كاملاً على `main` فقط ويعيد تشغيل نفسه بعد الجلب. الملفات ملك الحساب `dhakaa`
+(مجموعة www-data، umask 002 في النشر والمجدول وPHP-FPM)، فلا تكتب خطوات تفترض root أو حساباً آخر.
+صفحة الصيانة `resources/views/errors/503.blade.php` مستقلة بأنماطها (تُرسم مسبقاً، وملفات Vite تُستبدل أثناء النشر).
 الإنتاج يخزّن الإعدادات مؤقتاً (`php artisan optimize`): لا تستدعِ `env()` خارج ملفات `config/`. المجدول (cron) ضروري
 لـ `payments:reconcile` و`backup:database`. أي ملف جديد يحتاجه الخادم يُضاف إلى `deploy/` ويُذكر في الدليل.
