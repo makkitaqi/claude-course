@@ -73,7 +73,7 @@ sudo chown dhakaa:www-data /var/www/dhakaa
 
 ```sh
 sudo -iu dhakaa
-git clone --branch main https://github.com/makkitaqi/claude-course.git /var/www/dhakaa
+git clone --branch main https://github.com/makkitaqi/dhakaa-courses.git /var/www/dhakaa
 cd /var/www/dhakaa
 ```
 
@@ -271,7 +271,7 @@ sudo -iu dhakaa bash /var/www/dhakaa/deploy/deploy.sh
 - **إن جعلت المستودع خاصاً**: يحتاج الخادم مفتاحاً للقراءة منه. بحساب `dhakaa` نفّذ `ssh-keygen -t ed25519 -N "" -f ~/.ssh/github`
   وأضف محتوى `~/.ssh/github.pub` في المستودع ← **Settings** ← **Deploy keys** (قراءة فقط)، ثم:
   `printf 'Host github.com\n  IdentityFile ~/.ssh/github\n' >> ~/.ssh/config` و`ssh-keyscan github.com >> ~/.ssh/known_hosts` و
-  `git -C /var/www/dhakaa remote set-url origin git@github.com:makkitaqi/claude-course.git`.
+  `git -C /var/www/dhakaa remote set-url origin git@github.com:makkitaqi/dhakaa-courses.git`.
 
 - **Cloudflare أمام النطاق**: إن فعّلت «Proxy» (السحابة البرتقالية) في Cloudflare DNS فأخبرني، لأن المنصة تحتاج حينها لضبط الثقة بالوكيل حتى تتعرف على HTTPS وعنوان الزائر الصحيح.
 - **بديل أسهل للإدارة**: خدمات مثل Laravel Forge أو Ploi تنفّذ الخطوات 1 و2 و6 إلى 9 من واجهتها مقابل اشتراك شهري، ويبقى عليك ملف `.env` وخطوة التثبيت الأول.

@@ -67,7 +67,7 @@
 المتطلبات: PHP 8.3 أو أحدث، وComposer، وNode.js 20 أو أحدث.
 
 ```sh
-git clone <رابط المستودع> && cd claude-course
+git clone https://github.com/makkitaqi/dhakaa-courses.git && cd dhakaa-courses
 composer install
 cp .env.example .env
 php artisan key:generate
