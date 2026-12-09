@@ -77,4 +77,11 @@ composer install && npm install && npm run build
 php artisan migrate --seed
 php artisan test            # أو ./vendor/bin/pest
 ./vendor/bin/pint           # تنسيق الكود قبل كل commit
+php artisan backup:database # نسخة احتياطية (يومياً عبر المجدول)
 ```
+
+## النشر
+
+الدليل في `docs/deployment.md` والملفات في `deploy/` (Ubuntu 24.04، Nginx، PHP 8.3-FPM، MySQL). التحديث بـ `bash deploy/deploy.sh`.
+الإنتاج يخزّن الإعدادات مؤقتاً (`php artisan optimize`): لا تستدعِ `env()` خارج ملفات `config/`. المجدول (cron) ضروري
+لـ `payments:reconcile` و`backup:database`. أي ملف جديد يحتاجه الخادم يُضاف إلى `deploy/` ويُذكر في الدليل.

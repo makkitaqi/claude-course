@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // تفعيل اشتراك من دفع ثم أغلق الصفحة قبل العودة إلى المنصة
 Schedule::command('payments:reconcile')->everyFiveMinutes()->withoutOverlapping();
+
+// نسخة احتياطية يومية لقاعدة البيانات (بتوقيت الرياض)، وتُحذف النسخ الأقدم من 14 يوماً
+Schedule::command('backup:database')->dailyAt('03:10')->withoutOverlapping();

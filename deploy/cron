@@ -1,0 +1,3 @@
+# مجدول Laravel: مراجعة طلبات الدفع المعلّقة كل خمس دقائق، والنسخة الاحتياطية اليومية.
+# انسخه إلى /etc/cron.d/dhakaa (بلا امتداد)، وغيّر المسار إن اختلف.
+* * * * * www-data cd /var/www/dhakaa && umask 002 && php artisan schedule:run >> /dev/null 2>&1
